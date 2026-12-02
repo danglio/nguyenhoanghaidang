@@ -137,11 +137,11 @@ const LIVE_WEB_PROJECTS = [
     platform: 'Vercel • PWA • On-Device',
     title: 'NOVA — Lịch Trình Cá Nhân & AI Planner',
     description:
-      'Ứng dụng PWA quản lý thời khóa biểu & kế hoạch cá nhân bảo mật 100% trên thiết bị (Zero-Database BYOK): nhập lịch từ ảnh (Gemini Vision OCR), PDF 7 cột HUIT, Excel, Word, dán bảng trực tiếp, tự xếp Time Blocking và xuất .ics 1 chạm.',
+      'Ứng dụng PWA quản lý thời khóa biểu & nhịp sinh học bảo mật 100% trên thiết bị (Zero-DB BYOK): nhập lịch từ ảnh (Gemini Vision OCR), PDF 7 cột, Excel/Word, tự khóa cứng lịch học cố định, xếp Time Blocking khoa học và xuất .ics 1 chạm.',
     image: 'projects/nova.jpg',
     url: 'https://lichtrinhcanhan.vercel.app/',
     cta: 'Mở ứng dụng NOVA',
-    stack: ['PWA', 'Gemini Vision OCR', 'PDF/Excel/Word Import', 'Zero-DB Privacy'],
+    stack: ['PWA', 'Circadian AI Planner', 'PDF/OCR Import', 'Zero-DB Privacy'],
   },
   {
     id: 'uonggi',

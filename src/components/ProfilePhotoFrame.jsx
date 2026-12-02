@@ -23,7 +23,7 @@ export default function ProfilePhotoFrame({ personal, className = '' }) {
           type="button"
           onClick={() => setIsZoomOpen(true)}
           aria-label="Phóng to ảnh chân dung"
-          className="block w-full aspect-[4/5] rounded-xl overflow-hidden border border-neutral-200 dark:border-[#242428] bg-neutral-900 shadow-sm hover:border-neutral-300 dark:hover:border-[#3A3A40] transition-all cursor-pointer relative focus:outline-none focus:ring-2 focus:ring-neutral-900 dark:focus:ring-white"
+          className="block w-full aspect-[4/5] rounded-xl overflow-hidden border border-[#E4DDD0] dark:border-[#2C2823] bg-[#1C1915] shadow-sm hover:border-[#CFC4B2] dark:hover:border-[#433C33] transition-all cursor-pointer relative focus:outline-none focus:ring-2 focus:ring-[#9A7234]"
         >
           <img
             src={avatarUrl}
@@ -35,7 +35,7 @@ export default function ProfilePhotoFrame({ personal, className = '' }) {
           </span>
         </button>
 
-        <div className="mt-2.5 flex items-center justify-between text-[11px] font-mono text-neutral-400 dark:text-neutral-500">
+        <div className="mt-2.5 flex items-center justify-between text-[11px] font-mono text-[#8A7F70] dark:text-[#7E766B]">
           <span>TP. Hồ Chí Minh</span>
           <span>2026</span>
         </div>

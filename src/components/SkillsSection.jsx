@@ -55,11 +55,11 @@ export default function SkillsSection({ skillCategories = null }) {
             key={cat.id || idx}
             className="surface-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4"
           >
-            <div className="flex items-center gap-2.5 pb-3 border-b border-neutral-100 dark:border-[#1E1E22]">
-              <div className="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-[#1E1E22] border border-neutral-200/80 dark:border-[#2C2C32] flex items-center justify-center text-neutral-700 dark:text-neutral-300 shrink-0">
+            <div className="flex items-center gap-2.5 pb-3 border-b border-[#EFEAE0] dark:border-[#24211D]">
+              <div className="w-8 h-8 rounded-lg bg-[#EFEAE0] dark:bg-[#24211D] border border-[#E4DDD0] dark:border-[#342F28] flex items-center justify-center text-[#9A7234] dark:text-[#D4A962] shrink-0">
                 <IconComponent className="w-4 h-4" />
               </div>
-              <h3 className="text-sm font-bold text-neutral-950 dark:text-white leading-snug">
+              <h3 className="text-sm font-bold text-[#1C1915] dark:text-[#F4F0E8] leading-snug">
                 {cat.title}
               </h3>
             </div>
@@ -68,9 +68,9 @@ export default function SkillsSection({ skillCategories = null }) {
               {cat.skills.map((skill, sIdx) => (
                 <li
                   key={sIdx}
-                  className="flex items-start gap-2.5 text-[13px] text-neutral-600 dark:text-neutral-300 leading-snug"
+                  className="flex items-start gap-2.5 text-[13px] text-[#5B5349] dark:text-[#B5ACA0] leading-snug"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-600 shrink-0 mt-1.5" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C7B89E] dark:bg-[#5E5447] shrink-0 mt-1.5" />
                   <span>{skill}</span>
                 </li>
               ))}

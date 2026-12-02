@@ -12,30 +12,15 @@
 
 @layer utilities {
   .surface-card {
-    @apply bg-white dark:bg-[#131315] border border-neutral-200 dark:border-[#242428] transition-colors duration-200;
+    @apply bg-[#FCFBF7] dark:bg-[#191714] border border-[#E4DDD0] dark:border-[#2C2823] transition-colors duration-200;
   }
 
   .surface-card-interactive {
-    @apply bg-white dark:bg-[#131315] border border-neutral-200 dark:border-[#242428] hover:border-neutral-300 dark:hover:border-[#3A3A40] transition-all duration-200;
+    @apply bg-[#FCFBF7] dark:bg-[#191714] border border-[#E4DDD0] dark:border-[#2C2823] hover:border-[#CFC4B2] dark:hover:border-[#433C33] transition-all duration-200;
   }
 }
 
-/* Radar sweep keyframe retained for Cenkin interactive prototype modal */
-@keyframes radar-sweep {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-radar-sweep {
-  animation: radar-sweep 3.5s linear infinite;
-  will-change: transform;
-}
-
-/* Custom subtle scrollbar */
+/* Custom subtle warm scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -44,14 +29,14 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(120, 120, 128, 0.25);
+  background: rgba(138, 125, 107, 0.28);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(120, 120, 128, 0.45);
+  background: rgba(138, 125, 107, 0.48);
 }
 
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(120, 120, 128, 0.3) transparent;
+  scrollbar-color: rgba(138, 125, 107, 0.3) transparent;
 }

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#FBF9F5"/>
+  <rect x="40" y="40" width="1120" height="550" rx="24" fill="#F3EFE6" stroke="#E8E2D8" stroke-width="2"/>
+  <circle cx="200" cy="315" r="100" fill="#2C1810"/>
+  <path d="M165 330 C175 320 190 320 200 330 C210 320 225 320 235 330 V280 C225 270 210 270 200 280 C190 270 175 270 165 280 Z" fill="#FBF9F5"/>
+  <text x="350" y="270" font-family="'Playfair Display', Georgia, serif" font-size="52" font-weight="700" fill="#2C1810">An Yên Books</text>
+  <text x="350" y="330" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="28" font-weight="500" fill="#8C6D58">Tiệm Sách Tâm Lý Chữa Lành & Kê Toa Cảm Xúc</text>
+  <text x="350" y="380" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" fill="#2D4A3E">Mỗi trang sách là một cái ôm vỗ về tâm hồn</text>
+</svg>

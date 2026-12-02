@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { DEFAULT_PROFILE } from '../data/defaultProfile';
 
-const STORAGE_KEY = 'personal_bio_profile_v19';
+const STORAGE_KEY = 'personal_bio_profile_v20';
 
 export function calculateAge(birthDateString) {
   if (!birthDateString) return null;

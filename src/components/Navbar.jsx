@@ -26,34 +26,34 @@ export default function Navbar({
         </div>
 
         {/* Centered Dock / Pill Navigation Menu (Desktop) */}
-        <nav className="hidden md:flex items-center p-1 rounded-full bg-neutral-200/50 dark:bg-neutral-900/60 border border-neutral-300/60 dark:border-white/10 backdrop-blur-md shadow-sm text-xs font-semibold">
+        <nav className="hidden md:flex items-center p-1 rounded-full bg-neutral-200/50 dark:bg-neutral-900/60 border border-neutral-300/60 dark:border-white/10 backdrop-blur-md shadow-sm text-xs font-semibold shrink-0">
           <a
             href="#home"
-            className="px-4 py-1.5 rounded-full text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
+            className="px-3.5 py-1.5 rounded-full whitespace-nowrap text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
           >
             Giới thiệu
           </a>
           <a
             href="#projects"
-            className="px-4 py-1.5 rounded-full text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
+            className="px-3.5 py-1.5 rounded-full whitespace-nowrap text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
           >
             Dự án
           </a>
           <a
             href="#certificates"
-            className="px-4 py-1.5 rounded-full text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
+            className="px-3.5 py-1.5 rounded-full whitespace-nowrap text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
           >
             Chứng nhận
           </a>
           <a
             href="#skills"
-            className="px-4 py-1.5 rounded-full text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
+            className="px-3.5 py-1.5 rounded-full whitespace-nowrap text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
           >
             Kỹ năng
           </a>
           <a
             href="#socials"
-            className="px-4 py-1.5 rounded-full text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
+            className="px-3.5 py-1.5 rounded-full whitespace-nowrap text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
           >
             Mạng xã hội
           </a>
@@ -96,7 +96,7 @@ export default function Navbar({
               whileTap={{ scale: 0.96 }}
               onClick={onOpenContact}
               title="Gửi lời mời hợp tác & booking"
-              className="flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-all"
+              className="flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-all"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Hợp tác</span>

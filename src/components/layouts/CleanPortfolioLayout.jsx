@@ -122,7 +122,7 @@ export default function CleanPortfolioLayout({
               Dự Án Phần Mềm & Ứng Dụng Web
             </h2>
           </div>
-          <span className="text-xs text-neutral-400">Live Web App • Radar Realtime • AI Pipeline</span>
+          <span className="text-xs text-neutral-400">Live Web Apps • PWA • macOS SwiftUI • AI Pipeline</span>
         </div>
 
         <ProjectsShowcase showToast={showToast} />
@@ -147,7 +147,7 @@ export default function CleanPortfolioLayout({
               Chỉ Số Thực Chiến & 3 Trụ Cột Năng Lực
             </h2>
           </div>
-          <span className="text-xs text-neutral-400">150K+ Lượt xem • Kỹ năng thực chiến</span>
+          <span className="text-xs text-neutral-400">Số liệu xác thực trực tiếp T12/2026 • 6+ Sản phẩm live</span>
         </div>
 
         {/* Bento Stats Counters */}
@@ -174,7 +174,7 @@ export default function CleanPortfolioLayout({
               Kênh Mạng Xã Hội Chính Thức
             </h2>
           </div>
-          <span className="text-xs text-neutral-400">YouTube • TikTok • Facebook • Instagram • Zalo</span>
+          <span className="text-xs text-neutral-400">YouTube • TikTok • Facebook • Instagram • GitHub • Zalo</span>
         </div>
 
         <SocialLinks links={profile.links} />

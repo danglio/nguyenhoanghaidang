@@ -20,6 +20,10 @@ import {
   Workflow,
   Camera,
   Server,
+  Calendar,
+  Shield,
+  ShoppingBag,
+  Laptop,
 } from 'lucide-react';
 import { FacebookIcon } from './SocialIcons';
 import LocalProjectModal from './LocalProjectModal';
@@ -85,63 +89,122 @@ export const LOCAL_PROJECTS = {
       Backend: ['Node.js', 'Express', 'Redis Geohash', 'PostGIS'],
     },
   },
-  aiCompany: {
-    id: 'lio-studio-ai-pipeline',
-    title: 'Lio Studio AI Pipeline (Tự Động Hóa Kịch Bản & Video AI)',
-    subtitle: 'Quy trình tự động hóa sản xuất nội dung số khép kín: Lắng nghe giọng nói (Whisper STT), AI biên soạn kịch bản, dựng video 4K & xuất bản đa nền tảng tối ưu hóa phần cứng Apple Silicon M2 Pro.',
-    badge: '⚡ PRODUCTION PIPELINE',
-    status: 'Apple Silicon M2 Pro GPU Accelerated',
-    disclaimer: 'Quy trình sản xuất tự động hóa khép kín được vận hành trực tiếp trên máy trạm Apple Silicon M2 Pro, kết hợp mô hình Whisper STT, AI LLM kịch bản và GPU VideoToolbox để sản xuất video TVC & short-form 4K chuyên nghiệp.',
+  dynamicMac: {
+    id: 'dynamic-mac',
+    title: 'DynamicMac (Native macOS Dynamic Island — SwiftUI)',
+    subtitle: 'Ứng dụng native macOS gắn liền khuyết tai thỏ (Physical Notch Docking) trên MacBook Apple Silicon M2 Pro với Mach kernel telemetry, media player và Face ID animation.',
+    badge: '🍎 NATIVE MACOS SWIFTUI',
+    status: 'macOS Apple Silicon M2 Pro Native App (.app)',
+    disclaimer: 'Ứng dụng macOS biên dịch trực tiếp bằng SwiftUI & AppKit (Package.swift), truy xuất phần cứng Apple Silicon M2 Pro thông qua Mach kernel APIs và NSScreen auxiliaryTopLeft/RightArea.',
     highlights: [
-      'Whisper STT: Lắng nghe và trích xuất giọng nói chính xác từng mili-giây',
-      'AI Script Engine: Tự động lên dàn ý hook 5s và kịch bản kết nối cảm xúc',
-      'Apple Silicon VideoToolbox: Tăng tốc render video 4K 60fps qua GPU M2 Pro',
-      'Xuất bản đa nền tảng: Đóng gói đồng thời 16:9 YouTube và 9:16 TikTok/Reels',
+      'Physical Notch Docking: Tính toán chính xác hình học tai thỏ MacBook bằng NSScreen auxiliary areas',
+      'Mach Kernel Telemetry: Phân tách tải P-Core (Performance) & E-Core (Efficiency) và RAM theo thời gian thực',
+      'Media & Biometrics: Đồng bộ Spotify/Apple Music và hiệu ứng Face ID bằng LocalAuthentication',
+      'True Apple Glassmorphism: OLED Pitch Black + NSVisualEffectView .hudWindow + Trackpad Haptic Feedback',
     ],
     architecture: [
       {
-        title: 'Audio Input & Whisper STT Speech-to-Text',
-        desc: 'Nạp âm thanh giọng đọc và nhận diện bóc tách transcript chính xác từng mili-giây.',
-        tag: 'Audio Ingestion',
+        title: 'IslandPanel & NotchGeometry (AppKit)',
+        desc: 'Cửa sổ NSPanel nổi ở tầng statusBar không cướp focus, bám khít viền tai thỏ và tự chuyển sang dạng pill trên màn hình rời.',
+        tag: 'Window Layer',
       },
       {
-        title: 'AI Script & Hook Optimization Engine',
-        desc: 'Phân tích điểm nhấn kịch bản, tạo hook 5s giữ chân khán giả và tinh chỉnh nhịp điệu cảm xúc.',
-        tag: 'AI Content Core',
+        title: 'TelemetryActor (Mach Kernel)',
+        desc: 'Đọc PROCESSOR_CPU_LOAD_INFO & sysctl phân tách P-Core / E-Core trên chip M2 Pro, giải phóng vm_deallocate chuẩn 0 memory leak.',
+        tag: 'Hardware Telemetry',
       },
       {
-        title: 'Apple Silicon VideoToolbox Acceleration',
-        desc: 'Khai thác tối đa GPU và VideoToolbox trên chip M2 Pro render video 4K 60fps tốc độ cao.',
-        tag: 'Hardware Encoding',
+        title: 'MediaService & WiFiService',
+        desc: 'Lắng nghe DistributedNotificationCenter từ Apple Music/Spotify và đọc tín hiệu CoreWLAN RSSI.',
+        tag: 'System Services',
       },
       {
-        title: 'Multi-Platform Asset Packager',
-        desc: 'Tự động xuất 2 chuẩn định dạng (16:9 Long-form & 9:16 Shorts/TikTok) kèm thumbnail đồng bộ.',
-        tag: 'Distribution Pipeline',
+        title: 'IslandStateManager (Priority Engine)',
+        desc: 'Quản lý trạng thái ưu tiên (.faceID > .media > .telemetry > .idle) cùng chuyển động lò xo spring physics mượt mà.',
+        tag: 'State Core',
       },
     ],
     features: [
       {
-        title: 'Lắng Nghe & Trích Xuất Giọng Nói Whisper',
-        desc: 'Chuyển hóa giọng nói thành văn bản chuẩn xác cao, hỗ trợ đồng bộ subtitle và hiệu ứng chữ động.',
+        title: 'Giám Sát Phần Cứng M2 Pro 10-Core',
+        desc: 'Hiển thị biểu đồ tải từng cụm P-Core / E-Core, RAM và cường độ sóng Wi-Fi ngay tại tai thỏ.',
       },
       {
-        title: 'Tăng Tốc Phần Cứng Apple Silicon M2 Pro',
-        desc: 'Tối ưu hóa pipeline xử lý đa phương tiện qua GPU và VideoToolbox trên chip M2 Pro không giật lag.',
+        title: 'Điều Khiển Nhạc & Visualizer Trực Quan',
+        desc: 'Ảnh bìa 18×18 sắc nét, sóng nhạc đồng bộ và bung rộng trình phát khi di chuột.',
       },
       {
-        title: 'Tự Động Xuất Bản Đa Nền Tảng',
-        desc: 'Đóng gói đồng thời 2 phiên bản video 16:9 YouTube và 9:16 TikTok/Reels cùng gợi ý caption SEO.',
+        title: 'Hiệu Ứng Face ID & Haptic Trackpad',
+        desc: 'Cung cấp phản hồi xúc giác Trackpad qua NSHapticFeedbackManager khi đóng mở.',
       },
       {
-        title: 'Terminal Giám Sát Realtime',
-        desc: 'Theo dõi log tiến trình xử lý render, tình trạng tải GPU và tài nguyên hệ thống theo thời gian thực.',
+        title: 'Tối Ưu 0 Memory Leak',
+        desc: 'Thiết kế bằng Swift Concurrency Actor, nhẹ tài nguyên và chạy ổn định xuyên suốt phiên làm việc.',
       },
     ],
     techStack: {
-      Speech_AI: ['OpenAI Whisper STT', 'Omni Voice Synthesis', 'Prompt Engineering'],
-      Video_Engine: ['Apple Silicon VideoToolbox', 'Metal Performance Shaders', 'FFmpeg GPU Acceleration'],
-      Automation: ['Python Pipeline', 'Multi-Platform Exporter', 'React Dashboard'],
+      Native_UI: ['SwiftUI', 'AppKit NSPanel', 'NSVisualEffectView', 'Spring Physics'],
+      System_APIs: ['Mach Kernel API', 'CoreWLAN', 'LocalAuthentication', 'NSHapticFeedbackManager'],
+      Platform: ['Apple Silicon M2 Pro', 'Swift Package Manager', 'macOS LSUIElement'],
+    },
+  },
+  aiCompany: {
+    id: 'lio-studio-ai-pipeline',
+    title: 'Lio Studio AI Pipeline & Social Auto Poster',
+    subtitle: 'Hệ thống sản xuất & xuất bản nội dung tự động đa kênh: Dựng video 3D/2D cho LioDesk AI VN (@LioDeskAIVN) & Cú Đêm Studio, lồng tiếng Whisper/OmniVoice và tự động lên lịch đăng YouTube/TikTok bằng Playwright + SQLite.',
+    badge: '⚡ PRODUCTION PIPELINE',
+    status: 'Apple Silicon M2 Pro • Playwright + SQLite',
+    disclaimer: 'Hệ thống tự động hóa vận hành thực tế hàng ngày trên máy trạm Apple Silicon M2 Pro, tích hợp dựng video 3D/2D (LioDesk AI VN, Cú Đêm Studio), nhận diện giọng nói Whisper STT, lồng tiếng OmniVoice và bộ lên lịch Social Auto Poster.',
+    highlights: [
+      'LioDesk AI VN 3D & Cú Đêm 2D Engine: Sản xuất song song bản 16:9 YouTube & 9:16 Shorts/TikTok',
+      'Whisper STT & OmniVoice: Đồng bộ phụ đề từng mili-giây và nhép miệng theo biên độ âm thanh RMS',
+      'Social Auto Poster (Playwright + SQLite): Tự động tạo caption SEO, chống trùng video và lên lịch khung giờ vàng',
+      'Apple Silicon VideoToolbox: Tăng tốc render phần cứng 4K/Full HD 60fps trên chip M2 Pro',
+    ],
+    architecture: [
+      {
+        title: 'Whisper STT & OmniVoice Audio Engine',
+        desc: 'Bóc tách transcript chuẩn từng mili-giây, tổng hợp giọng đọc và trích xuất biên độ RMS điều khiển khẩu hình.',
+        tag: 'Audio & Speech',
+      },
+      {
+        title: 'Multi-Studio Visual Renderer (3D/2D)',
+        desc: 'Hỗ trợ dựng góc bàn công nghệ 3D cho @LioDeskAIVN và hoạt hình 2D Chibi cho Cú Đêm Studio.',
+        tag: 'Visual Engine',
+      },
+      {
+        title: 'Apple Silicon VideoToolbox Acceleration',
+        desc: 'Khai thác tối đa GPU và VideoToolbox trên chip M2 Pro render tốc độ cao chuẩn màu YouTube/QuickTime.',
+        tag: 'Hardware Encoding',
+      },
+      {
+        title: 'Social Auto Poster (Playwright + SQLite)',
+        desc: 'Quản lý lịch sử đăng bài bằng SQLite chống trùng lặp, tự sinh tiêu đề/hashtag và lên lịch đăng YouTube Studio & TikTok.',
+        tag: 'Distribution Bot',
+      },
+    ],
+    features: [
+      {
+        title: 'Sản Xuất Kênh Công Nghệ LioDesk AI VN',
+        desc: 'Tự động đóng gói cả video phân tích 16:9 và bản Shorts/TikTok 9:16 với nhân vật MC Lio nhép miệng theo RMS.',
+      },
+      {
+        title: 'Social Auto Poster Chống Trùng Lặp',
+        desc: 'Theo dõi trạng thái video qua SQLite (history.db) và điều khiển trình duyệt nền bằng Playwright.',
+      },
+      {
+        title: 'Tăng Tốc Phần Cứng Apple Silicon M2 Pro',
+        desc: 'Tối ưu hóa FFmpeg VideoToolbox xuất video chất lượng cao mượt mà trên macOS.',
+      },
+      {
+        title: 'Terminal Giám Sát Realtime',
+        desc: 'Theo dõi tiến trình render, đồng bộ âm thanh và lịch đăng đa nền tảng theo thời gian thực.',
+      },
+    ],
+    techStack: {
+      Speech_AI: ['OpenAI Whisper STT', 'OmniVoice Synthesis', 'Gemini AI Script'],
+      Video_Engine: ['Apple Silicon VideoToolbox', 'Three.js / Canvas 2D', 'FFmpeg HW Accelerate'],
+      Automation: ['Python 3.11', 'Playwright Headless', 'SQLite history.db'],
     },
   },
 };
@@ -153,12 +216,11 @@ function TerminalLogViewer() {
   const [logIndex, setLogIndex] = useState(0);
 
   const logs = [
-    { time: '14:20:01', tag: 'WHISPER', color: 'text-amber-400', msg: 'Audio sync transcript: 1,420 words (0.4s) [OK]' },
-    { time: '14:20:02', tag: 'AI_SCRIPT', color: 'text-purple-400', msg: 'Generated 6s motion hook + 4-scene narrative' },
-    { time: '14:20:03', tag: 'PIPELINE', color: 'text-cyan-400', msg: 'Dispatched to Apple Silicon VideoToolbox' },
-    { time: '14:20:04', tag: 'VIDEOTOOLBOX', color: 'text-emerald-400', msg: 'Hardware acceleration: Render 4K 60fps [READY]' },
-    { time: '14:20:05', tag: 'DISTRIBUTE', color: 'text-blue-400', msg: 'Packaged 16:9 YouTube + 9:16 Shorts/TikTok [DONE]' },
-    { time: '14:20:06', tag: 'SYSTEM', color: 'text-neutral-400', msg: 'GPU M2 Pro: 32% Load • Latency: 22ms • Status: HEALTHY' },
+    { time: '14:20:01', tag: 'WHISPER', color: 'text-amber-400', msg: 'Audio sync transcript + RMS lip-sync [OK]' },
+    { time: '14:20:02', tag: 'LIODESK_3D', color: 'text-purple-400', msg: 'Rendered 3D Desk Tech scene for @LioDeskAIVN' },
+    { time: '14:20:03', tag: 'VIDEOTOOLBOX', color: 'text-cyan-400', msg: 'Apple Silicon M2 Pro encode 16:9 + 9:16 [READY]' },
+    { time: '14:20:04', tag: 'AUTO_POST', color: 'text-emerald-400', msg: 'Playwright scheduled YouTube & TikTok [SQLITE OK]' },
+    { time: '14:20:05', tag: 'SYSTEM', color: 'text-neutral-400', msg: 'M2 Pro GPU: 32% Load • Pipeline: ACTIVE' },
   ];
 
   useEffect(() => {
@@ -207,39 +269,132 @@ export default function ProjectsShowcase({ showToast }) {
   const [isCenkinTestOpen, setIsCenkinTestOpen] = useState(false);
 
   return (
-    <section id="projects" className="space-y-8 scroll-mt-20">
-      {/* Header Section */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neutral-200/60 dark:border-neutral-800/60 pb-4">
-        <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase mb-1">
-            <Layers className="w-3.5 h-3.5 text-cyan-500" />
-            <span>FEATURED CREATIVE WORKS // DỰ ÁN & SẢN PHẨM</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-neutral-900 dark:text-white">
-            Dự Án Nổi Bật & Tác Phẩm Sáng Tạo
-          </h2>
-        </div>
-        <div className="flex flex-col sm:items-end gap-2">
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-md sm:text-right">
-            Những sản phẩm web tương tác, series video kể chuyện và nội dung số được Lio dày công phát triển.
-          </p>
-          <a
-            href="https://danglio.github.io/homnayuonggilio/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white hover:scale-105 active:scale-95 transition-all shadow-md shadow-indigo-500/20 w-fit cursor-pointer"
-            title="Chơi Thử: Hôm Nay Uống Gì Lio (Live Web App)"
-          >
-            <Play className="w-3.5 h-3.5 fill-current" />
-            <span>Chơi Thử: Hôm Nay Uống Gì (Live Demo)</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-        </div>
-      </div>
-
+    <div className="space-y-6">
       {/* Cyber-Bento Grid Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-        {/* DỰ ÁN 1: HERO FEATURE CARD (FULL 12 COLS / 2 COLS PROMINENCE) */}
+        {/* DỰ ÁN MỚI NHẤT (T12/2026): NOVA — AI DAILY PLANNER PWA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="lg:col-span-12 glass-card rounded-3xl p-6 sm:p-8 lg:p-10 border border-amber-500/30 dark:border-amber-500/25 shadow-lg glow-card relative overflow-hidden group"
+        >
+          <div className="absolute -top-24 -right-24 w-80 h-80 bg-gradient-to-br from-amber-500/15 via-orange-500/10 to-transparent rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
+          <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-gradient-to-tr from-emerald-500/10 via-amber-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 shadow-sm">
+                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                  <span>MỚI NHẤT T12/2026 // LIVE PWA ON VERCEL</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-neutral-900/10 dark:bg-white/10 text-neutral-700 dark:text-neutral-200 border border-neutral-300/60 dark:border-white/15">
+                  <Calendar className="w-3.5 h-3.5 text-amber-500" />
+                  <span>Gemini Vision OCR • Time Blocking</span>
+                </span>
+              </div>
+
+              <div>
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-neutral-900 dark:text-white">
+                  NOVA — Lịch Trình Cá Nhân & AI Planner <span className="text-sm sm:text-base font-bold text-neutral-500 dark:text-neutral-400 tracking-normal">(PWA)</span>
+                </h3>
+                <p className="mt-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                  Ứng dụng Web App / PWA thiết kế theo tinh thần sổ tay & đồng hồ cơ học (Warm Editorial). Tích hợp Gemini AI Vision quét tối đa 15 ảnh thời khóa biểu HUIT, tự động sắp xếp Deep Work & Time Blocking và xuất lịch <code>.ics</code> đồng bộ Apple/Google Calendar trong 1 chạm.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 py-1">
+                <div className="p-2.5 rounded-xl bg-neutral-100/80 dark:bg-neutral-900/60 border border-neutral-200/50 dark:border-neutral-800/80">
+                  <div className="text-[10px] uppercase font-mono tracking-wider text-neutral-500 dark:text-neutral-400">AI Vision OCR</div>
+                  <div className="text-xs font-bold text-neutral-900 dark:text-white mt-0.5">Quét 15 ảnh TKB</div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-neutral-100/80 dark:bg-neutral-900/60 border border-neutral-200/50 dark:border-neutral-800/80">
+                  <div className="text-[10px] uppercase font-mono tracking-wider text-neutral-500 dark:text-neutral-400">Thông minh</div>
+                  <div className="text-xs font-bold text-neutral-900 dark:text-white mt-0.5">Auto Time-Blocking</div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-neutral-100/80 dark:bg-neutral-900/60 border border-neutral-200/50 dark:border-neutral-800/80 col-span-2 sm:col-span-1">
+                  <div className="text-[10px] uppercase font-mono tracking-wider text-neutral-500 dark:text-neutral-400">Đồng bộ</div>
+                  <div className="text-xs font-bold text-neutral-900 dark:text-white mt-0.5">Xuất .ics & PWA App</div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-200/60 dark:border-neutral-700/60">
+                  Gemini Vision API
+                </span>
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-200/60 dark:border-neutral-700/60">
+                  PWA Service Worker
+                </span>
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-200/60 dark:border-neutral-700/60">
+                  Vercel Serverless API
+                </span>
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
+                  Warm Editorial UI
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <motion.a
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  href="https://lichtrinhcanhan.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-bold bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 shadow-md glow-btn transition-all group/btn"
+                >
+                  <span>Mở ứng dụng NOVA (Live)</span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 text-amber-400 dark:text-amber-600" />
+                </motion.a>
+              </div>
+            </div>
+
+            {/* Right Visual Preview: Warm Editorial Boarding Pass Schedule Card */}
+            <div className="lg:col-span-5 flex items-center justify-center">
+              <div className="w-full max-w-sm rounded-2xl bg-[#120E0C] border border-amber-500/25 p-4 text-[#FDFBF7] shadow-2xl space-y-3 font-sans">
+                <div className="flex items-center justify-between border-b border-amber-500/20 pb-2.5">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37]" />
+                    <span className="text-xs font-mono tracking-[0.2em] uppercase text-[#D4AF37] font-bold">NOVA CHRONO</span>
+                  </div>
+                  <span className="text-[10px] font-mono text-[#CBBFA8]">HUIT • SYNC .ICS</span>
+                </div>
+
+                <div className="space-y-2">
+                  <div className="p-2.5 rounded-xl bg-white/[0.05] border border-amber-500/20 flex items-center justify-between">
+                    <div>
+                      <div className="text-[10px] font-mono text-[#D4AF37]">06:30 — 09:00 • LỊCH HỌC</div>
+                      <div className="text-xs font-bold text-[#FDFBF7] mt-0.5">Kinh Tế Vi Mô • Phòng B302</div>
+                    </div>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-[#D4AF37] font-mono">OCR</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+                    <div>
+                      <div className="text-[10px] font-mono text-emerald-400">09:30 — 11:30 • DEEP WORK</div>
+                      <div className="text-xs font-bold text-[#FDFBF7] mt-0.5">Xây dựng dự án & Content AI</div>
+                    </div>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-mono">AUTO</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
+                    <div>
+                      <div className="text-[10px] font-mono text-[#CBBFA8]">12:30 — 15:00 • LỊCH HỌC</div>
+                      <div className="text-xs font-bold text-[#FDFBF7] mt-0.5">Pháp Luật Đại Cương • HUIT</div>
+                    </div>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-[#CBBFA8] font-mono">LOCK</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-1 text-[10px] font-mono text-[#8E8271]">
+                  <span>Gemini Vision Batching</span>
+                  <span className="text-[#D4AF37]">PWA Ready ✦</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* DỰ ÁN 2: HERO FEATURE CARD - HÔM NAY UỐNG GÌ LIO */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -452,6 +607,126 @@ export default function ProjectsShowcase({ showToast }) {
               </div>
             </div>
           </div>
+        </motion.div>
+
+        {/* HÀNG 3 DỰ ÁN THỰC CHIẾN MỚI: INFOR ARENA + BREECORNER + DYNAMICMAC */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45 }}
+          className="lg:col-span-4 glass-card rounded-3xl p-5 sm:p-6 border border-neutral-200/80 dark:border-neutral-800/80 shadow-md glow-card flex flex-col justify-between gap-4"
+        >
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">
+                <Shield className="w-3 h-3" />
+                <span>LIVE • NCKH 2026</span>
+              </span>
+              <span className="text-[10px] font-mono text-neutral-400">GitHub Pages</span>
+            </div>
+            <div>
+              <h3 className="text-lg font-black tracking-tight text-neutral-900 dark:text-white">
+                INFOR ARENA: Đấu Trường Thông Tin
+              </h3>
+              <p className="mt-1.5 text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                Web App tương tác thuộc đề tài Nghiên cứu Khoa học (NCKH) về kiểm chứng & nhận thức thông tin chính thống, tích hợp ngân hàng câu hỏi và bảng đấu trực quan.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">React + TS</span>
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">Tailwind CSS</span>
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">Interactive Quiz</span>
+            </div>
+          </div>
+          <a
+            href="https://danglio.github.io/inforarena/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 shadow-sm hover:opacity-90 transition-all"
+          >
+            <span>Mở INFOR ARENA</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45, delay: 0.05 }}
+          className="lg:col-span-4 glass-card rounded-3xl p-5 sm:p-6 border border-neutral-200/80 dark:border-neutral-800/80 shadow-md glow-card flex flex-col justify-between gap-4"
+        >
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/25">
+                <ShoppingBag className="w-3 h-3" />
+                <span>LIVE • CLIENT STORE</span>
+              </span>
+              <span className="text-[10px] font-mono text-neutral-400">Vercel</span>
+            </div>
+            <div>
+              <h3 className="text-lg font-black tracking-tight text-neutral-900 dark:text-white">
+                BreeCorner × Conan Shop
+              </h3>
+              <p className="mt-1.5 text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                Website thương mại & hệ thống tra cứu đơn hàng thẻ bài, vật phẩm sưu tầm Conan — triển khai thực tế trên Vercel tối ưu tốc độ tải và di động.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">TypeScript</span>
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">Order Tracker</span>
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-rose-500/10 text-rose-700 dark:text-rose-300">E-Commerce</span>
+            </div>
+          </div>
+          <a
+            href="https://reecorner.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 shadow-sm hover:opacity-90 transition-all"
+          >
+            <span>Xem BreeCorner Live</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45, delay: 0.1 }}
+          className="lg:col-span-4 glass-card rounded-3xl p-5 sm:p-6 border border-neutral-200/80 dark:border-neutral-800/80 shadow-md glow-card flex flex-col justify-between gap-4"
+        >
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25">
+                <Laptop className="w-3 h-3" />
+                <span>NATIVE MACOS APP</span>
+              </span>
+              <span className="text-[10px] font-mono text-neutral-400">SwiftUI • M2 Pro</span>
+            </div>
+            <div>
+              <h3 className="text-lg font-black tracking-tight text-neutral-900 dark:text-white">
+                DynamicMac — macOS Dynamic Island
+              </h3>
+              <p className="mt-1.5 text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                Ứng dụng native SwiftUI & AppKit bám khít khuyết tai thỏ MacBook Apple Silicon: giám sát nhân Mach P/E-Core, trình phát nhạc Spotify/Apple Music & Face ID HUD.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">SwiftUI</span>
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">Mach Kernel</span>
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">AppKit</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActiveLocalProject(LOCAL_PROJECTS.dynamicMac)}
+            className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold glass-card border border-neutral-300/80 dark:border-white/15 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all cursor-pointer"
+          >
+            <Eye className="w-3.5 h-3.5 text-indigo-500" />
+            <span>Xem kiến trúc SwiftUI</span>
+          </button>
         </motion.div>
 
         {/* DỰ ÁN 2: BENTO CARD - CENKIN (LOCKET & ZENLY RADAR CHECK-IN) */}
@@ -703,10 +978,10 @@ export default function ProjectsShowcase({ showToast }) {
             {/* Title & Description */}
             <div>
               <h3 className="text-xl sm:text-2xl font-black tracking-tight text-neutral-900 dark:text-white">
-                Lio Studio AI Pipeline (Tự Động Hóa Kịch Bản & Video AI)
+                Lio Studio AI Pipeline & Social Auto Poster
               </h3>
               <p className="mt-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                Hệ thống kịch bản và dựng video tự động khép kín: Sử dụng Whisper STT bóc tách thoại, Gemini AI tinh chỉnh Hook 5s và Apple Silicon VideoToolbox tăng tốc render 4K 60fps.
+                Hệ thống sản xuất & xuất bản nội dung tự động: Dựng video 3D/2D cho YouTube @LioDeskAIVN, bóc tách thoại Whisper STT + OmniVoice và lên lịch đăng đa nền tảng bằng Playwright + SQLite.
               </p>
             </div>
 
@@ -764,17 +1039,17 @@ export default function ProjectsShowcase({ showToast }) {
                       <span>YouTube 16:9 4K</span>
                     </div>
                     <div className="text-[9px] text-neutral-400 mt-0.5 font-mono">
-                      @lio_tsv • 60fps ProRes/H.265
+                      @LioDeskAIVN • 3D Tech AI
                     </div>
                   </div>
 
                   <div className="p-2 rounded-xl bg-neutral-900/90 border border-neutral-800 flex flex-col items-center text-center">
                     <div className="text-[11px] font-bold text-white flex items-center gap-1">
                       <Layers className="w-3 h-3 text-rose-400" />
-                      <span>TikTok 9:16 Shorts</span>
+                      <span>Auto Poster 9:16</span>
                     </div>
                     <div className="text-[9px] text-neutral-400 mt-0.5 font-mono">
-                      @nguyndang0802 • Kinetic Subs
+                      Playwright + SQLite • Shorts/TikTok
                     </div>
                   </div>
                 </div>
@@ -832,6 +1107,6 @@ export default function ProjectsShowcase({ showToast }) {
         onClose={() => setIsCenkinTestOpen(false)}
         showToast={showToast}
       />
-    </section>
+    </div>
   );
 }

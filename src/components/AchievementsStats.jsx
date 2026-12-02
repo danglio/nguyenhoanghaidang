@@ -25,6 +25,7 @@ import {
   TikTokIcon,
   InstagramIcon,
   YouTubeIcon,
+  GitHubIcon,
 } from './SocialIcons';
 
 const iconMap = {
@@ -98,52 +99,67 @@ function AnimatedCounter({ targetValue, rawNumber, suffix = '+' }) {
   );
 }
 
-// Live Channel Data from Audience Perspective (Góc nhìn người xem thực tế)
+// Live Channel Data from Audience Perspective (Cập nhật trực tiếp T12/2026)
 const CHANNEL_INSIGHTS = [
+  {
+    id: 'youtube',
+    name: 'YouTube: LioDesk AI VN',
+    handle: '@LioDeskAIVN',
+    url: 'https://www.youtube.com/@LioDeskAIVN',
+    icon: YouTubeIcon,
+    themeColor: 'red',
+    badgeColor: 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/25',
+    glowColor: 'group-hover:border-red-500/50 group-hover:shadow-[0_0_25px_rgba(239,68,68,0.25)]',
+    mainMetric: '1,620+ Views',
+    metricLabel: '16 Người đăng ký • 6 Video AI 3D',
+    subMetric: 'Tăng ~2x lượt xem • Chuyên đề Model AI & Công nghệ',
+    tag: 'AI & Tech 3D',
+    highlight: 'Góc bàn công nghệ 3D mổ xẻ model AI mới (GPT, Claude, Gemini, DeepSeek) và review công nghệ trực quan',
+  },
   {
     id: 'fb',
     name: 'Facebook Cá Nhân',
-    handle: 'Đăng Lio (nguyenhoanghaidang82)',
+    handle: 'Đăng Lio (@nguyenhoanghaidang82)',
     url: 'https://www.facebook.com/share/19JS9Xy3rN/',
     icon: FacebookIcon,
     themeColor: 'blue',
     badgeColor: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/25',
     glowColor: 'group-hover:border-blue-500/50 group-hover:shadow-[0_0_25px_rgba(59,130,246,0.25)]',
-    mainMetric: '2.5K+',
-    metricLabel: 'Lượt xem bài viết & Reels • 422 Follow',
-    subMetric: '422 Followers • 39 Đang theo dõi • Tương tác cao',
+    mainMetric: '433 Followers',
+    metricLabel: 'Trang cá nhân chính thức • 39 Đang theo dõi',
+    subMetric: 'Người sáng tạo nội dung số • Nhiếp ảnh gia • Kinh doanh',
     tag: 'Kết nối',
-    highlight: 'Các bài viết cuộc sống, cập nhật dự án công nghệ & tương tác tích cực cùng bạn bè',
-  },
-  {
-    id: 'fb-fanpage',
-    name: 'Fanpage: Uống Gì Hôm Nay',
-    handle: 'Uống gì hôm nay (Trang chính thức)',
-    url: 'https://www.facebook.com/share/1AfnEdbkeu/',
-    icon: FacebookIcon,
-    themeColor: 'blue',
-    badgeColor: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/25',
-    glowColor: 'group-hover:border-blue-500/50 group-hover:shadow-[0_0_25px_rgba(59,130,246,0.25)]',
-    mainMetric: 'Reels & Demo',
-    metricLabel: 'Trang chính thức • 3 Followers',
-    subMetric: 'Fanpage chính thức dự án Hôm Nay Uống Gì Lio',
-    tag: 'Official Fanpage',
-    highlight: 'Kênh truyền thông chính thức cập nhật bản thử nghiệm, link test và video Reels của dự án',
+    highlight: 'Cập nhật dự án web thực chiến, hình ảnh nhiếp ảnh và kết nối trực tiếp cùng bạn bè, đối tác',
   },
   {
     id: 'tiktok-personal',
     name: 'TikTok Cá Nhân',
-    handle: '@nguyndang0802',
+    handle: '@nguyndang0802 (20fps)',
     url: 'https://www.tiktok.com/@nguyndang0802',
     icon: TikTokIcon,
     themeColor: 'cyan',
     badgeColor: 'bg-neutral-900/10 dark:bg-white/10 text-neutral-900 dark:text-white border-neutral-300 dark:border-neutral-700',
     glowColor: 'group-hover:border-cyan-500/50 group-hover:shadow-[0_0_25px_rgba(6,182,212,0.25)]',
-    mainMetric: '48K+',
-    metricLabel: 'Lượt xem (Views) • 4.3K Tim',
-    subMetric: '224 Followers • 4,321 Lượt thích',
+    mainMetric: '4,389 Tim',
+    metricLabel: '226 Followers • 110 Đang theo dõi',
+    subMetric: 'Tương tác thực • Video đời sống & sáng tạo',
     tag: 'Creative Lifestyle',
-    highlight: 'Video bắt trend sáng tạo, khoảnh khắc hàng ngày & tương tác tích cực đa nền tảng',
+    highlight: 'Video bắt trend sáng tạo, khoảnh khắc hàng ngày, góc nhìn Gen Z & hậu trường sản xuất',
+  },
+  {
+    id: 'github',
+    name: 'GitHub Portfolio',
+    handle: '@danglio',
+    url: 'https://github.com/danglio',
+    icon: GitHubIcon,
+    themeColor: 'neutral',
+    badgeColor: 'bg-neutral-900/10 dark:bg-white/10 text-neutral-900 dark:text-white border-neutral-300 dark:border-neutral-700',
+    glowColor: 'group-hover:border-neutral-400 dark:group-hover:border-white/40 group-hover:shadow-[0_0_25px_rgba(140,140,140,0.2)]',
+    mainMetric: '6+ Live Apps',
+    metricLabel: 'GitHub Pages & Vercel Production',
+    subMetric: 'NOVA PWA • Uống Gì • INFOR ARENA • BreeCorner',
+    tag: 'Open Source',
+    highlight: 'Kho mã nguồn và các dự án Web App, PWA, NCKH và Website thương mại đã triển khai trực tuyến',
   },
   {
     id: 'instagram',
@@ -154,41 +170,26 @@ const CHANNEL_INSIGHTS = [
     themeColor: 'pink',
     badgeColor: 'bg-pink-500/10 text-pink-600 dark:text-pink-400 border-pink-500/25',
     glowColor: 'group-hover:border-pink-500/50 group-hover:shadow-[0_0_25px_rgba(236,72,153,0.25)]',
-    mainMetric: '1.5K+',
-    metricLabel: 'Lượt xem (Views) Reels • 135 Follow',
-    subMetric: '135 Followers • 94 Đang theo dõi • 45 Bài viết',
-    tag: 'Photography & Art',
-    highlight: 'Reels bắt trọn khoảnh khắc, ảnh nghệ thuật máy cơ Canon & visual phong cách sống',
+    mainMetric: '135+ Followers',
+    metricLabel: '45 Bài viết • Reels & Photography',
+    subMetric: 'Lưu trữ ảnh chụp nghệ thuật & phong cách sống',
+    tag: 'Photography',
+    highlight: 'Kho ảnh chụp nghệ thuật, Reels visual cuốn hút, phong cách sống & hậu trường sáng tạo',
   },
   {
-    id: 'tiktok-story',
-    name: 'TikTok Kể Chuyện',
-    handle: '@liotapkechuyen',
-    url: 'https://www.tiktok.com/@liotapkechuyen',
-    icon: TikTokIcon,
-    themeColor: 'purple',
-    badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/25',
-    glowColor: 'group-hover:border-purple-500/50 group-hover:shadow-[0_0_25px_rgba(168,85,247,0.25)]',
-    mainMetric: '5.5K+',
-    metricLabel: 'Lượt xem (Views) • 429 Tim',
-    subMetric: '28 Followers • 429 Lượt thích • 34 Video',
-    tag: 'Podcast & Storytelling',
-    highlight: 'Series giải quyết các khúc mắc cuộc sống, bài học ý nghĩa & mẹo vặt thực tế',
-  },
-  {
-    id: 'youtube',
-    name: 'Kênh YouTube LIO',
-    handle: '@lio_tsv',
-    url: 'https://youtube.com/@lio_tsv?si=FBUf3BvbKV8h10jZ',
-    icon: YouTubeIcon,
-    themeColor: 'red',
-    badgeColor: 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/25',
-    glowColor: 'group-hover:border-red-500/50 group-hover:shadow-[0_0_25px_rgba(239,68,68,0.25)]',
-    mainMetric: '14 Subs',
-    metricLabel: 'Lượt xem (Views) • 47 Video 4K',
-    subMetric: '850+ Lượt xem tích lũy • 14 Người đăng ký • 47 Video',
-    tag: 'Cinematic & Analysis',
-    highlight: 'Phân tích tư duy kinh tế, đời sống xã hội Gen Z, công nghệ AI và góc nhìn mới',
+    id: 'fb-fanpage',
+    name: 'Fanpage: Uống Gì Hôm Nay',
+    handle: 'Uống gì hôm nay (Trang chính thức)',
+    url: 'https://www.facebook.com/share/1AfnEdbkeu/',
+    icon: FacebookIcon,
+    themeColor: 'blue',
+    badgeColor: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/25',
+    glowColor: 'group-hover:border-blue-500/50 group-hover:shadow-[0_0_25px_rgba(59,130,246,0.25)]',
+    mainMetric: 'Official Page',
+    metricLabel: 'Trang chính thức • 3 Followers',
+    subMetric: 'Fanpage dự án Web App Hôm Nay Uống Gì Lio',
+    tag: 'Project Page',
+    highlight: 'Kênh truyền thông chính thức cập nhật bản thử nghiệm, link chơi thử và video Reels của dự án',
   },
 ];
 
@@ -347,10 +348,10 @@ export default function AchievementsStats({ stats = [] }) {
                 </span>
               </div>
               <h3 className="text-sm sm:text-base font-black tracking-tight text-neutral-900 dark:text-white">
-                Khám phá video viral & tác phẩm 4K thực tế đã xuất bản
+                Khám phá kênh AI 3D LioDesk AI VN & các tác phẩm thực tế đã xuất bản
               </h3>
               <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Các chỉ số trên được đối chiếu trực tiếp từ các kênh đang hoạt động: Kênh cá nhân TikTok <span className="font-semibold text-neutral-800 dark:text-neutral-200">@nguyndang0802</span> (45K+ views, 4.2K likes) và kênh YouTube dài tập <span className="font-semibold text-neutral-800 dark:text-neutral-200">@lio_tsv</span> (chuẩn 4K 60fps).
+                Số liệu được đối chiếu trực tiếp T12/2026 từ các kênh đang hoạt động: YouTube công nghệ <span className="font-semibold text-neutral-800 dark:text-neutral-200">@LioDeskAIVN</span> (1,620+ views, 16 subs) và TikTok cá nhân <span className="font-semibold text-neutral-800 dark:text-neutral-200">@nguyndang0802</span> (4,389 lượt thích, 226 followers).
               </p>
             </div>
 
@@ -359,26 +360,26 @@ export default function AchievementsStats({ stats = [] }) {
               <motion.a
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                href="https://www.tiktok.com/@nguyndang0802"
+                href="https://www.youtube.com/@LioDeskAIVN"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 shadow-sm glow-btn group/btn cursor-pointer"
               >
-                <TikTokIcon className="w-3.5 h-3.5" />
-                <span>Xem TikTok 45K+ Views</span>
+                <YouTubeIcon className="w-3.5 h-3.5 text-red-500" />
+                <span>YouTube @LioDeskAIVN</span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
               </motion.a>
 
               <motion.a
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                href="https://youtube.com/@lio_tsv?si=FBUf3BvbKV8h10jZ"
+                href="https://www.tiktok.com/@nguyndang0802"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold glass-card border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors group/btn cursor-pointer"
               >
-                <YouTubeIcon className="w-3.5 h-3.5 text-red-500" />
-                <span>Xem YouTube @lio_tsv</span>
+                <TikTokIcon className="w-3.5 h-3.5" />
+                <span>TikTok 4.4K+ Tim</span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
               </motion.a>
             </div>

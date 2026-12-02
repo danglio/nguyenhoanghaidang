@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <rect width="800" height="500" fill="#131B26"/>
+  <!-- River Curve (Saigon River inspired) -->
+  <path d="M 0,220 Q 300,320 480,180 T 800,260 L 800,360 Q 500,260 300,420 L 0,340 Z" fill="#0C2538" stroke="#38BDF8" stroke-width="2"/>
+  <text x="240" y="310" font-family="'Playfair Display', serif" font-size="14" font-weight="600" fill="#38BDF8" opacity="0.6" letter-spacing="4">DÒNG SÔNG DI SẢN</text>
+
+  <!-- Highway & Boulevard Network -->
+  <line x1="100" y1="0" x2="280" y2="500" stroke="#475569" stroke-width="4"/>
+  <line x1="0" y1="140" x2="800" y2="120" stroke="#D4AF37" stroke-width="4" stroke-dasharray="12,6"/>
+  <text x="640" y="110" font-family="'Be Vietnam Pro', sans-serif" font-size="10" font-weight="700" fill="#D4AF37">ĐẠI LỘ SÔNG XANH</text>
+
+  <!-- Target: THE GRAND HORIZON PIN -->
+  <g transform="translate(420, 160)">
+    <circle cx="0" cy="0" r="28" fill="#C5A059" opacity="0.25"/>
+    <circle cx="0" cy="0" r="18" fill="#C5A059" opacity="0.45"/>
+    <circle cx="0" cy="0" r="10" fill="#D4AF37"/>
+    <rect x="-110" y="-55" width="220" height="40" rx="8" fill="#0B0F17" stroke="#D4AF37" stroke-width="1.5"/>
+    <text x="0" y="-35" font-family="'Playfair Display', serif" font-size="11" font-weight="700" fill="#FFF" text-anchor="middle">THE GRAND HORIZON</text>
+    <text x="0" y="-22" font-family="'Be Vietnam Pro', sans-serif" font-size="8" font-weight="600" fill="#C5A059" text-anchor="middle">BÁN ĐẢO VEN SÔNG TRUNG TÂM</text>
+  </g>
+
+  <!-- Other Landmarks -->
+  <g transform="translate(180, 100)">
+    <circle cx="0" cy="0" r="6" fill="#FFF"/>
+    <text x="12" y="4" font-family="'Be Vietnam Pro', sans-serif" font-size="10" font-weight="600" fill="#94A3B8">Trung Tâm Quận 1 (5 Phút)</text>
+  </g>
+  <g transform="translate(620, 280)">
+    <circle cx="0" cy="0" r="6" fill="#FFF"/>
+    <text x="12" y="4" font-family="'Be Vietnam Pro', sans-serif" font-size="10" font-weight="600" fill="#94A3B8">Trường Quốc Tế AIS (8 Phút)</text>
+  </g>
+  <g transform="translate(560, 420)">
+    <circle cx="0" cy="0" r="6" fill="#FFF"/>
+    <text x="12" y="4" font-family="'Be Vietnam Pro', sans-serif" font-size="10" font-weight="600" fill="#94A3B8">Sân Golf & Bến Cano (10 Phút)</text>
+  </g>
+</svg>

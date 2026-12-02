@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="twilightSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#120D18" />
+      <stop offset="35%" stop-color="#2D1A29" />
+      <stop offset="65%" stop-color="#5E3845" />
+      <stop offset="85%" stop-color="#C58550" />
+      <stop offset="100%" stop-color="#F2D194" />
+    </linearGradient>
+    <linearGradient id="towerGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E2A38" stop-opacity="0.95" />
+      <stop offset="30%" stop-color="#2C4056" stop-opacity="0.9" />
+      <stop offset="70%" stop-color="#4F6D8A" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#18222E" stop-opacity="0.98" />
+    </linearGradient>
+    <linearGradient id="towerGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD68A" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#C5A059" stop-opacity="0.2" />
+    </linearGradient>
+    <linearGradient id="riverWater" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5E3B3A" />
+      <stop offset="30%" stop-color="#2E2028" />
+      <stop offset="70%" stop-color="#141923" />
+      <stop offset="100%" stop-color="#0B0F17" />
+    </linearGradient>
+    <linearGradient id="goldBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3D4" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#C5A059" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="facadeGrid" width="16" height="12" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" x="1" y="1" fill="#FFEFD0" fill-opacity="0.12" rx="1" />
+      <line x1="0" y1="0" x2="16" y2="0" stroke="#486581" stroke-width="0.5" stroke-opacity="0.4" />
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#486581" stroke-width="0.5" stroke-opacity="0.4" />
+    </pattern>
+    <pattern id="facadeWarmLit" width="16" height="12" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" x="1" y="1" fill="#FCE7B0" fill-opacity="0.5" rx="1" />
+      <line x1="0" y1="0" x2="16" y2="0" stroke="#8C6A35" stroke-width="0.5" />
+    </pattern>
+  </defs>
+
+  <!-- Sky Background -->
+  <rect width="1200" height="800" fill="url(#twilightSky)" />
+
+  <!-- Architectural Background Blueprint Grid Lines -->
+  <g opacity="0.15">
+    <line x1="0" y1="200" x2="1200" y2="200" stroke="#FFF" stroke-dasharray="4,4" />
+    <line x1="0" y1="350" x2="1200" y2="350" stroke="#FFF" stroke-dasharray="4,4" />
+    <line x1="0" y1="520" x2="1200" y2="520" stroke="#FFF" />
+    <line x1="300" y1="0" x2="300" y2="800" stroke="#FFF" stroke-dasharray="4,4" />
+    <line x1="600" y1="0" x2="600" y2="800" stroke="#FFF" stroke-dasharray="2,6" />
+    <line x1="900" y1="0" x2="900" y2="800" stroke="#FFF" stroke-dasharray="4,4" />
+  </g>
+
+  <!-- Distant City Skyline Silhouette -->
+  <path d="M0,520 L40,510 L60,520 L110,480 L140,520 L210,490 L240,520 L310,470 L340,520 L860,520 L920,470 L950,520 L1020,495 L1060,520 L1140,480 L1200,520 L1200,800 L0,800 Z" fill="#1C1420" opacity="0.6" />
+
+  <!-- River / Water Foreground -->
+  <rect y="520" width="1200" height="280" fill="url(#riverWater)" />
+
+  <!-- Water Reflections -->
+  <g opacity="0.45">
+    <ellipse cx="600" cy="560" rx="380" ry="12" fill="#E5B26E" opacity="0.4" />
+    <ellipse cx="600" cy="620" rx="460" ry="18" fill="#C58550" opacity="0.3" />
+    <ellipse cx="600" cy="700" rx="540" ry="26" fill="#8C5036" opacity="0.2" />
+    <!-- Horizontal shimmer lines -->
+    <line x1="200" y1="540" x2="1000" y2="540" stroke="#FFD899" stroke-width="1.5" opacity="0.6" stroke-dasharray="30,20,10,15,40,25" />
+    <line x1="150" y1="565" x2="1050" y2="565" stroke="#FFC87A" stroke-width="2" opacity="0.5" stroke-dasharray="40,30,15,20,50,30" />
+    <line x1="250" y1="600" x2="950" y2="600" stroke="#E5A059" stroke-width="1.8" opacity="0.4" stroke-dasharray="50,40,20,30" />
+    <line x1="100" y1="650" x2="1100" y2="650" stroke="#C57E42" stroke-width="2.5" opacity="0.3" stroke-dasharray="60,50,30,40" />
+    <line x1="300" y1="720" x2="900" y2="720" stroke="#9A5630" stroke-width="3" opacity="0.2" stroke-dasharray="80,60,40,50" />
+  </g>
+
+  <!-- Riverside Promenade & Green Parkland -->
+  <path d="M0,520 Q600,510 1200,520 L1200,540 Q600,530 0,540 Z" fill="#0D1612" />
+  <g opacity="0.8">
+    <!-- Riverside lamp posts with golden glow -->
+    <circle cx="180" cy="528" r="3" fill="#FFE8A3" />
+    <circle cx="180" cy="528" r="14" fill="#FFD269" opacity="0.3" />
+    <circle cx="280" cy="526" r="3" fill="#FFE8A3" />
+    <circle cx="280" cy="526" r="14" fill="#FFD269" opacity="0.3" />
+    <circle cx="920" cy="526" r="3" fill="#FFE8A3" />
+    <circle cx="920" cy="526" r="14" fill="#FFD269" opacity="0.3" />
+    <circle cx="1020" cy="528" r="3" fill="#FFE8A3" />
+    <circle cx="1020" cy="528" r="14" fill="#FFD269" opacity="0.3" />
+  </g>
+
+  <!-- Marina Yacht Jetty -->
+  <polygon points="460,530 520,530 540,570 440,570" fill="#2A2420" stroke="#C5A059" stroke-width="1" />
+  <!-- Luxury Yachts Silhouette -->
+  <path d="M470,555 L510,555 L525,562 L455,562 Z" fill="#F4EFE6" />
+  <polygon points="488,540 490,540 492,555 488,555" fill="#C5A059" />
+
+  <!-- TOWER 1: WEST RESIDENTIAL TOWER (Left Secondary) -->
+  <g transform="translate(240, 160)">
+    <polygon points="0,360 0,60 140,20 140,360" fill="url(#towerGlass)" stroke="#C5A059" stroke-width="1.5" />
+    <rect x="10" y="70" width="120" height="280" fill="url(#facadeGrid)" />
+    <!-- Random illuminated warm apartments -->
+    <rect x="26" y="94" width="30" height="22" fill="#FCE7B0" opacity="0.85" rx="1" />
+    <rect x="74" y="142" width="46" height="22" fill="#FCE7B0" opacity="0.7" rx="1" />
+    <rect x="26" y="214" width="46" height="34" fill="#FCE7B0" opacity="0.8" rx="1" />
+    <rect x="74" y="274" width="30" height="22" fill="#FCE7B0" opacity="0.9" rx="1" />
+    <!-- Crown Spire / Architectural Fin -->
+    <polygon points="120,20 140,20 140,-20 135,-35 120,-10" fill="#E5C77A" opacity="0.9" />
+  </g>
+
+  <!-- TOWER 3: EAST RESIDENTIAL TOWER (Right Secondary) -->
+  <g transform="translate(820, 180)">
+    <polygon points="0,340 0,40 140,80 140,340" fill="url(#towerGlass)" stroke="#C5A059" stroke-width="1.5" />
+    <rect x="10" y="70" width="120" height="260" fill="url(#facadeGrid)" />
+    <!-- Random illuminated warm apartments -->
+    <rect x="26" y="118" width="46" height="22" fill="#FCE7B0" opacity="0.75" rx="1" />
+    <rect x="74" y="178" width="46" height="34" fill="#FCE7B0" opacity="0.8" rx="1" />
+    <rect x="26" y="250" width="30" height="22" fill="#FCE7B0" opacity="0.85" rx="1" />
+    <!-- Crown Fin -->
+    <polygon points="0,40 20,40 20,-10 5,-25 0,0" fill="#E5C77A" opacity="0.9" />
+  </g>
+
+  <!-- TOWER 2: MAIN ICONIC TOWER - GRAND HORIZON (Center 38 Floors) -->
+  <g transform="translate(430, 60)">
+    <!-- Main Tower Body -->
+    <polygon points="20,460 20,40 170,0 320,40 320,460" fill="url(#towerGlass)" stroke="#D4AF37" stroke-width="2.5" />
+    <!-- Architectural Facade Grid -->
+    <rect x="35" y="55" width="270" height="395" fill="url(#facadeGrid)" />
+
+    <!-- Sky Bridge / Sky Garden Cutout on Floors 20-22 -->
+    <rect x="70" y="230" width="200" height="30" fill="#0E1622" rx="4" stroke="#E5C77A" stroke-width="1.2" />
+    <text x="170" y="250" font-family="'Be Vietnam Pro', sans-serif" font-size="9" font-weight="600" fill="#E5C77A" text-anchor="middle" letter-spacing="3">SKY ZEN GARDEN • FL.21</text>
+    <!-- Sky Pool Cantilever Light at Floor 35 -->
+    <polygon points="40,80 300,80 310,95 30,95" fill="#38BDF8" opacity="0.8" />
+    <line x1="30" y1="80" x2="310" y2="80" stroke="#FFF" stroke-width="2" />
+
+    <!-- Illuminated Luxury Apartment Windows -->
+    <rect x="51" y="95" width="46" height="34" fill="#FFE29E" opacity="0.9" rx="1" />
+    <rect x="115" y="95" width="46" height="34" fill="#FFE29E" opacity="0.8" rx="1" />
+    <rect x="243" y="95" width="46" height="34" fill="#FFE29E" opacity="0.95" rx="1" />
+
+    <rect x="179" y="143" width="62" height="34" fill="#FFE29E" opacity="0.85" rx="1" />
+    <rect x="51" y="143" width="46" height="34" fill="#FFE29E" opacity="0.75" rx="1" />
+
+    <rect x="83" y="191" width="78" height="22" fill="#FFE29E" opacity="0.9" rx="1" />
+    <rect x="211" y="191" width="78" height="22" fill="#FFE29E" opacity="0.8" rx="1" />
+
+    <rect x="51" y="275" width="62" height="34" fill="#FFE29E" opacity="0.85" rx="1" />
+    <rect x="179" y="275" width="62" height="34" fill="#FFE29E" opacity="0.7" rx="1" />
+
+    <rect x="115" y="323" width="78" height="34" fill="#FFE29E" opacity="0.9" rx="1" />
+    <rect x="227" y="323" width="62" height="34" fill="#FFE29E" opacity="0.8" rx="1" />
+
+    <rect x="51" y="371" width="94" height="34" fill="#FFE29E" opacity="0.85" rx="1" />
+    <rect x="179" y="371" width="94" height="34" fill="#FFE29E" opacity="0.9" rx="1" />
+
+    <!-- Iconic Sky Spire & Crown Lighting -->
+    <polygon points="155,0 185,0 178,-45 170,-60 162,-45" fill="url(#goldGrad)" stroke="#FFF" stroke-width="1.5" />
+    <line x1="170" y1="-60" x2="170" y2="-90" stroke="#FFF" stroke-width="2.5" />
+    <circle cx="170" cy="-90" r="4" fill="#FF4444" />
+    <circle cx="170" cy="-90" r="14" fill="#FF4444" opacity="0.4" />
+
+    <!-- Glass Canopy Podium Entrance -->
+    <polygon points="0,460 340,460 360,490 -20,490" fill="#2C2018" stroke="#D4AF37" stroke-width="2" />
+    <text x="170" y="480" font-family="'Playfair Display', serif" font-size="11" font-weight="700" fill="#E5C77A" text-anchor="middle" letter-spacing="4">THE GRAND HORIZON ATRIUM</text>
+  </g>
+
+  <!-- Technical Blueprint HUD Badges & Indicators (Halo Lab Dribbble style) -->
+  <g transform="translate(60, 60)" opacity="0.85">
+    <rect width="180" height="54" rx="12" fill="#0F172A" fill-opacity="0.75" stroke="#C5A059" stroke-width="1" />
+    <circle cx="20" cy="27" r="5" fill="#10B981" />
+    <text x="36" y="24" font-family="'Be Vietnam Pro', sans-serif" font-size="10" font-weight="700" fill="#FFF" letter-spacing="1">PROJECT ELEVATION</text>
+    <text x="36" y="40" font-family="'Be Vietnam Pro', sans-serif" font-size="9" fill="#C5A059" letter-spacing="1.5">38 FLOORS • 156.8 METERS</text>
+  </g>
+
+  <g transform="translate(960, 60)" opacity="0.85">
+    <rect width="180" height="54" rx="12" fill="#0F172A" fill-opacity="0.75" stroke="#C5A059" stroke-width="1" />
+    <circle cx="20" cy="27" r="5" fill="#38BDF8" />
+    <text x="36" y="24" font-family="'Be Vietnam Pro', sans-serif" font-size="10" font-weight="700" fill="#FFF" letter-spacing="1">LOW-E TRIPLE GLAZING</text>
+    <text x="36" y="40" font-family="'Be Vietnam Pro', sans-serif" font-size="9" fill="#38BDF8" letter-spacing="1.5">ACOUSTIC & THERMAL PASS</text>
+  </g>
+
+  <g transform="translate(960, 440)" opacity="0.85">
+    <rect width="180" height="48" rx="10" fill="#0F172A" fill-opacity="0.75" stroke="#C5A059" stroke-width="1" />
+    <text x="18" y="22" font-family="'Be Vietnam Pro', sans-serif" font-size="9" font-weight="700" fill="#FFF" letter-spacing="1">COORDINATES (GPS)</text>
+    <text x="18" y="38" font-family="'Be Vietnam Pro', sans-serif" font-size="9" fill="#E5C77A">10°46'37.2"N 106°43'12.8"E</text>
+  </g>
+</svg>

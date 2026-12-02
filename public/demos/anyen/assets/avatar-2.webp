@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="60" fill="#E2E8F0"/>
+  <circle cx="60" cy="48" r="22" fill="#475569"/>
+  <ellipse cx="60" cy="98" rx="36" ry="24" fill="#1E293B"/>
+  <circle cx="60" cy="46" r="18" fill="#F8FAFC"/>
+  <!-- Short hair & glasses -->
+  <path d="M42 40C42 30 50 24 60 24C70 24 78 30 78 40C78 42 76 43 74 41C70 33 50 33 46 41C44 43 42 42 42 40Z" fill="#0F172A"/>
+  <!-- Glasses -->
+  <rect x="48" y="44" width="10" height="8" rx="2" fill="none" stroke="#2C1810" stroke-width="1.5"/>
+  <rect x="62" y="44" width="10" height="8" rx="2" fill="none" stroke="#2C1810" stroke-width="1.5"/>
+  <line x1="58" y1="48" x2="62" y2="48" stroke="#2C1810" stroke-width="1.5"/>
+</svg>

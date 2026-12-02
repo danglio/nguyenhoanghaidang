@@ -216,6 +216,66 @@ const LIVE_WEB_PROJECTS = [
     secondaryLabel: 'Fanpage',
     stack: ['React 18', 'Framer Motion', 'Tailwind CSS', 'Web Audio'],
   },
+  {
+    id: 'horizon',
+    category: 'brand',
+    featured: false,
+    year: '11/2026',
+    platform: 'Live Demo • 3D Architecture',
+    title: 'The Grand Horizon Residence',
+    description:
+      'Website bất động sản hạng sang phong cách Editorial tối giản: tích hợp ảnh phối cảnh kiến trúc có điểm chạm tương tác, mô hình 3D xoay 360°, roomtour và bộ đổi tone màu trực tiếp.',
+    image: 'projects/horizon.jpg',
+    url: 'demos/horizon/',
+    isRelativeUrl: true,
+    cta: 'Xem Live Demo',
+    stack: ['React', 'TypeScript', '3D 360° Viewer', 'Editorial UI'],
+  },
+  {
+    id: 'latelier',
+    category: 'brand',
+    featured: false,
+    year: '11/2026',
+    platform: 'Live Demo • French Patisserie',
+    title: "L'Atelier Dang Lio — Tiệm Bánh Pháp",
+    description:
+      'Website tiệm bánh ngọt Pháp cao cấp theo tinh thần tạp chí Warm Editorial: tích hợp xưởng tự thiết kế bánh sinh nhật theo size/cốt bánh, thực đơn bơ Pháp AOP và đặt giao hỏa tốc 2 giờ.',
+    image: 'projects/latelier.jpg',
+    url: 'demos/latelier/',
+    isRelativeUrl: true,
+    cta: 'Xem Live Demo',
+    stack: ['React 18', 'Custom Cake Builder', 'Warm Editorial', 'VietQR'],
+  },
+  {
+    id: 'bevuihoc',
+    category: 'web',
+    featured: false,
+    year: '11/2026',
+    platform: 'Live Demo • EdTech App',
+    title: 'Bé Vui Học — Tiếng Anh 3–6 Tuổi',
+    description:
+      'Ứng dụng web học tiếng Anh tương tác theo lộ trình 30 ngày cho trẻ mầm non: bản đồ phiêu lưu, Phonics A–Z, tập tô chữ, luyện nói, nuôi bé cưng và góc quản lý dành cho phụ huynh.',
+    image: 'projects/bevuihoc.jpg',
+    url: 'demos/bevuihoc/',
+    isRelativeUrl: true,
+    cta: 'Trải nghiệm Live Demo',
+    stack: ['React', 'Tailwind CSS', 'Gamified Learning', 'Interactive Audio'],
+  },
+  {
+    id: 'anyen',
+    category: 'brand',
+    featured: false,
+    year: '11/2026',
+    platform: 'Live Demo • Dark Editorial',
+    title: 'An Yên Books — Tiệm Sách Tâm Lý',
+    description:
+      'Website hiệu sách chữa lành phong cách Dark Editorial tinh tế: nổi bật với tính năng chẩn đoán cảm xúc để "kê toa sách" cá nhân hóa, sàn diễn sách 3D và hộp quà combo.',
+    image: 'projects/anyen.jpg',
+    url: 'demos/anyen/',
+    isRelativeUrl: true,
+    cta: 'Xem Live Demo',
+    stack: ['React', '3D Book Showcase', 'Emotion Matcher', 'Dark Editorial'],
+  },
 ];
 
 const TECHNICAL_BUILDS = [
@@ -256,8 +316,9 @@ const TECHNICAL_BUILDS = [
 ];
 
 const FILTERS = [
-  { id: 'all', label: 'Tất cả (5)' },
-  { id: 'web', label: 'Web App & PWA (2)' },
+  { id: 'all', label: 'Tất cả (9)' },
+  { id: 'web', label: 'Web App & PWA (3)' },
+  { id: 'brand', label: 'Website Thương Hiệu (3)' },
   { id: 'native', label: 'AI, Native & Prototype (3)' },
 ];
 
@@ -267,7 +328,14 @@ export default function ProjectsShowcase({ showToast }) {
   const [activeLocalProject, setActiveLocalProject] = useState(null);
   const [isCenkinTestOpen, setIsCenkinTestOpen] = useState(false);
 
-  const showWeb = activeFilter === 'all' || activeFilter === 'web';
+  const visibleWebProjects =
+    activeFilter === 'all'
+      ? LIVE_WEB_PROJECTS
+      : activeFilter === 'web' || activeFilter === 'brand'
+      ? LIVE_WEB_PROJECTS.filter((p) => p.category === activeFilter)
+      : [];
+
+  const showWeb = visibleWebProjects.length > 0;
   const showNative = activeFilter === 'all' || activeFilter === 'native';
 
   return (
@@ -311,10 +379,12 @@ export default function ProjectsShowcase({ showToast }) {
         </div>
       </div>
 
-      {/* 1. LIVE WEB APPS WITH REAL SCREENSHOTS */}
+      {/* 1. LIVE WEB APPS & BRAND WEBSITES WITH REAL SCREENSHOTS */}
       {showWeb && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {LIVE_WEB_PROJECTS.map((project) => (
+          {visibleWebProjects.map((project) => {
+            const href = project.isRelativeUrl ? `${baseUrl}${project.url}` : project.url;
+            return (
             <article
               key={project.id}
               className="group surface-card-interactive rounded-2xl overflow-hidden flex flex-col justify-between"
@@ -322,7 +392,7 @@ export default function ProjectsShowcase({ showToast }) {
               <div>
                 {/* Real Live Screenshot Preview */}
                 <a
-                  href={project.url}
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block relative aspect-[16/10] bg-neutral-100 dark:bg-[#1A1A1D] border-b border-neutral-200 dark:border-[#242428] overflow-hidden"
@@ -371,7 +441,7 @@ export default function ProjectsShowcase({ showToast }) {
               {/* Action Bar */}
               <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-neutral-100 dark:border-[#1E1E22] flex items-center justify-between gap-3">
                 <a
-                  href={project.url}
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-neutral-950 dark:text-white hover:underline underline-offset-4"
@@ -392,7 +462,8 @@ export default function ProjectsShowcase({ showToast }) {
                 )}
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       )}
 

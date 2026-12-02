@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <pattern id="cadGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="20" y2="0" stroke="#C5A059" stroke-width="0.5" stroke-opacity="0.2"/>
+      <line x1="0" y1="0" x2="0" y2="20" stroke="#C5A059" stroke-width="0.5" stroke-opacity="0.2"/>
+    </pattern>
+  </defs>
+  <!-- Background Blueprint Slate -->
+  <rect width="800" height="600" fill="#131B26"/>
+  <rect width="800" height="600" fill="url(#cadGrid)"/>
+
+  <!-- Outer Walls Blueprint -->
+  <rect x="120" y="80" width="560" height="420" fill="#192433" stroke="#D4AF37" stroke-width="4" rx="4"/>
+  <!-- Balcony Zone -->
+  <rect x="520" y="100" width="140" height="380" fill="#1E2E42" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="590" y="290" font-family="'Be Vietnam Pro', sans-serif" font-size="12" font-weight="700" fill="#38BDF8" text-anchor="middle" letter-spacing="2">BAN CÔNG VIEW SÔNG</text>
+  <text x="590" y="310" font-family="'Be Vietnam Pro', sans-serif" font-size="10" fill="#94A3B8" text-anchor="middle">(KÍNH LOW-E CHẠM SÀN)</text>
+
+  <!-- Living & Dining Room -->
+  <rect x="280" y="100" width="220" height="240" fill="#16202E" stroke="#C5A059" stroke-width="2"/>
+  <text x="390" y="210" font-family="'Be Vietnam Pro', sans-serif" font-size="13" font-weight="700" fill="#FFF" text-anchor="middle">PHÒNG KHÁCH & ĂN</text>
+  <text x="390" y="230" font-family="'Be Vietnam Pro', sans-serif" font-size="11" fill="#C5A059" text-anchor="middle">28.5 m²</text>
+
+  <!-- Master Bedroom -->
+  <rect x="140" y="100" width="120" height="200" fill="#16202E" stroke="#C5A059" stroke-width="2"/>
+  <text x="200" y="190" font-family="'Be Vietnam Pro', sans-serif" font-size="12" font-weight="700" fill="#FFF" text-anchor="middle">PHÒNG NGỦ MASTER</text>
+  <text x="200" y="210" font-family="'Be Vietnam Pro', sans-serif" font-size="10" fill="#C5A059" text-anchor="middle">18.2 m²</text>
+
+  <!-- Bathroom / WC -->
+  <rect x="140" y="320" width="120" height="160" fill="#1A2738" stroke="#C5A059" stroke-width="2"/>
+  <text x="200" y="395" font-family="'Be Vietnam Pro', sans-serif" font-size="11" font-weight="700" fill="#FFF" text-anchor="middle">WC / BATHROOM</text>
+  <text x="200" y="415" font-family="'Be Vietnam Pro', sans-serif" font-size="9" fill="#94A3B8" text-anchor="middle">6.5 m²</text>
+
+  <!-- Kitchen Bar Area -->
+  <rect x="280" y="360" width="220" height="120" fill="#16202E" stroke="#C5A059" stroke-width="2"/>
+  <text x="390" y="415" font-family="'Be Vietnam Pro', sans-serif" font-size="12" font-weight="700" fill="#FFF" text-anchor="middle">BẾP ĐẢO CHÂU ÂU</text>
+  <text x="390" y="435" font-family="'Be Vietnam Pro', sans-serif" font-size="10" fill="#C5A059" text-anchor="middle">11.0 m²</text>
+
+  <!-- Technical Dimension Lines -->
+  <line x1="120" y1="520" x2="680" y2="520" stroke="#C5A059" stroke-width="1.5"/>
+  <circle cx="120" cy="520" r="3" fill="#D4AF37"/>
+  <circle cx="680" cy="520" r="3" fill="#D4AF37"/>
+  <text x="400" y="540" font-family="'Be Vietnam Pro', sans-serif" font-size="11" font-weight="600" fill="#D4AF37" text-anchor="middle">KÍCH THƯỚC: 6.8m x 7.2m</text>
+
+  <!-- CAD Badge -->
+  <g transform="translate(40, 40)">
+    <rect width="260" height="46" rx="8" fill="#0B0F17" stroke="#C5A059" stroke-width="1.5"/>
+    <text x="14" y="22" font-family="'Be Vietnam Pro', sans-serif" font-size="11" font-weight="700" fill="#FFF" letter-spacing="1">STUDIO SUITE CẢNH QUAN (48.5M²)</text>
+    <text x="14" y="38" font-family="'Be Vietnam Pro', sans-serif" font-size="9" fill="#C5A059">SCALE 1:50 • BIM CAD CERTIFIED</text>
+  </g>
+</svg>

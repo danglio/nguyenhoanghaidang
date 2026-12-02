@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9B978"/>
+      <stop offset="100%" stop-color="#A6823C"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem Circle -->
+  <circle cx="40" cy="40" r="30" fill="#2C1810"/>
+  <!-- Open Book inside Emblem -->
+  <path d="M25 46C29 44 35 44 40 46C45 44 51 44 55 46V26C51 24 45 24 40 26C35 24 29 24 25 26V46Z" fill="#FBF9F5"/>
+  <line x1="40" y1="26" x2="40" y2="46" stroke="#2C1810" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Gold Leaf on top of book -->
+  <path d="M40 20C41 17 44 16 46 18C48 20 46 24 40 26C34 24 32 20 34 18C36 16 39 17 40 20Z" fill="url(#goldGrad)"/>
+  
+  <!-- Text: AN YÊN -->
+  <text x="86" y="42" font-family="'Playfair Display', Georgia, serif" font-size="28" font-weight="600" fill="#2C1810" letter-spacing="1.5">AN YÊN</text>
+  <!-- Subtext: TIỆM SÁCH CHỮA LÀNH -->
+  <text x="88" y="58" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#8C6D58" letter-spacing="3.2">TIỆM SÁCH CHỮA LÀNH</text>
+</svg>

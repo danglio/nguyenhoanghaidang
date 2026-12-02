@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0E131C"/>
+  <rect x="20" y="20" width="1160" height="590" fill="none" stroke="#C5A059" stroke-width="2"/>
+  <text x="80" y="160" font-family="'Be Vietnam Pro', sans-serif" font-size="18" font-weight="700" fill="#C5A059" letter-spacing="4">DỰ ÁN KHU CĂN HỘ HẠNG SANG 2026</text>
+  <text x="80" y="250" font-family="'Playfair Display', serif" font-size="64" font-weight="700" fill="#FFFFFF">THE GRAND HORIZON</text>
+  <text x="80" y="320" font-family="'Playfair Display', serif" font-size="36" font-style="italic" fill="#E5C77A">Biểu Tượng Sống Thượng Lưu Ven Sông</text>
+  <text x="80" y="420" font-family="'Be Vietnam Pro', sans-serif" font-size="20" fill="#94A3B8">38 Tầng • 1.280 Căn Hộ • Kính Low-E 3 Lớp • Savills Quản Lý</text>
+  <rect x="80" y="480" width="380" height="64" rx="32" fill="#C5A059"/>
+  <text x="270" y="520" font-family="'Be Vietnam Pro', sans-serif" font-size="18" font-weight="700" fill="#0B0F17" text-anchor="middle">NHẬN BẢNG GIÁ & MẶT BẰNG</text>
+</svg>

@@ -84,12 +84,12 @@ export const DEFAULT_PROFILE = {
   stats: [
     {
       id: "stat-projects",
-      value: "9",
-      rawNumber: 9,
+      value: "8",
+      rawNumber: 8,
       label: "Dự án Web, App & AI Tiêu Biểu",
       icon: "Rocket",
       trend: "Live 2026",
-      desc: "6 Live Web & Brand Demos • DynamicMac • Cenkin • AI Pipeline",
+      desc: "6 Live Web & Brand Demos • DynamicMac • AI Pipeline",
     },
     {
       id: "stat-followers",

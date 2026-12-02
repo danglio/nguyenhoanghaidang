@@ -1,15 +1,11 @@
 import React, { useState } from 'react';
 import {
-  ArrowUpRight,
   ExternalLink,
   Eye,
-  Radio,
   Laptop,
   Workflow,
-  Smartphone,
 } from 'lucide-react';
 import LocalProjectModal from './LocalProjectModal';
-import CenkinTestModal from './CenkinTestModal';
 import DemoPreviewModal from './DemoPreviewModal';
 
 export const LOCAL_PROJECTS = {
@@ -70,60 +66,6 @@ export const LOCAL_PROJECTS = {
       Native_UI: ['SwiftUI', 'AppKit NSPanel', 'NSVisualEffectView', 'Spring Physics'],
       System_APIs: ['Mach Kernel API', 'CoreWLAN', 'LocalAuthentication', 'NSHapticFeedbackManager'],
       Platform: ['Apple Silicon M2 Pro', 'Swift Package Manager', 'macOS LSUIElement'],
-    },
-  },
-  cenkin: {
-    id: 'cenkin',
-    title: 'Cenkin — Radar 360° & Locket Check-in',
-    subtitle: 'Nguyên mẫu tương tác UI/UX định vị bạn bè thời gian thực kết hợp widget ảnh Locket màn hình khóa và cơ chế Bump vật lý.',
-    badge: 'Interactive Prototype',
-    status: 'React & Framer Motion Test Lab',
-    disclaimer: 'Nguyên mẫu tương tác trực quan (High-Fidelity Interactive Prototype) cho phép bạn bấm trải nghiệm trực tiếp Radar 360°, camera Locket và mô phỏng Bump ngay trên trang này.',
-    highlights: [
-      'Radar quét bạn bè 360 độ theo phong cách Zenly',
-      'Widget ảnh Locket kèm chuỗi tương tác (Streak)',
-      'Mô phỏng cảm biến gia tốc chạm đập máy (Bump) để kết bạn',
-      'Thiết kế đồng bộ vị trí thời gian thực qua Socket.io & Redis Geohash',
-    ],
-    architecture: [
-      {
-        title: 'Geolocation & Bump Accelerometer',
-        desc: 'Truy xuất GPS và nhận diện tương tác chạm máy vật lý để kết nối tức thì.',
-        tag: 'Client Sensors',
-      },
-      {
-        title: 'Realtime Socket.io & Redux Toolkit',
-        desc: 'Truyền nhận tọa độ p2p/room độ trễ thấp, đồng bộ state danh sách bạn bè.',
-        tag: 'Transport & State',
-      },
-      {
-        title: 'Radar 60fps Canvas & Locket Pipeline',
-        desc: 'Tính toán góc phương vị, cự ly bạn bè và nén ảnh gửi lên widget màn hình khóa.',
-        tag: 'Rendering & Media',
-      },
-    ],
-    features: [
-      {
-        title: 'Zenly Radar 360°',
-        desc: 'Quét và hiển thị vị trí, khoảng cách bạn bè xung quanh theo thời gian thực.',
-      },
-      {
-        title: 'Locket Camera & Chuỗi Streak',
-        desc: 'Chụp và gửi ảnh nhanh cùng bộ đếm chuỗi hoạt động hàng ngày.',
-      },
-      {
-        title: 'Cơ chế Bump vật lý',
-        desc: 'Chạm nhẹ 2 thiết bị để chia sẻ hồ sơ và kết bạn tức thì.',
-      },
-      {
-        title: 'Ghost Mode & Tối ưu pin',
-        desc: 'Cho phép ẩn vị trí linh hoạt và tiết kiệm pin bằng geofencing.',
-      },
-    ],
-    techStack: {
-      Frontend: ['React Native Web', 'Redux Toolkit', 'Tailwind CSS', 'Framer Motion'],
-      Realtime_Sensors: ['Socket.io', 'Web Geolocation API', 'Bump Engine'],
-      Backend: ['Node.js', 'Express', 'Redis Geohash', 'PostGIS'],
     },
   },
   aiCompany: {
@@ -191,7 +133,6 @@ const LIVE_WEB_PROJECTS = [
   {
     id: 'nova',
     category: 'web',
-    featured: true,
     year: '12/2026',
     platform: 'Vercel • PWA',
     title: 'NOVA — Lịch Trình Cá Nhân & AI Planner',
@@ -205,7 +146,6 @@ const LIVE_WEB_PROJECTS = [
   {
     id: 'uonggi',
     category: 'web',
-    featured: true,
     year: '09/2026',
     platform: 'GitHub Pages',
     title: 'Hôm Nay Uống Gì Lio',
@@ -221,7 +161,6 @@ const LIVE_WEB_PROJECTS = [
   {
     id: 'horizon',
     category: 'brand',
-    featured: false,
     year: '11/2026',
     platform: 'Live Demo • 3D Architecture',
     title: 'The Grand Horizon Residence',
@@ -236,7 +175,6 @@ const LIVE_WEB_PROJECTS = [
   {
     id: 'latelier',
     category: 'brand',
-    featured: false,
     year: '11/2026',
     platform: 'Live Demo • French Patisserie',
     title: "L'Atelier Dang Lio — Tiệm Bánh Pháp",
@@ -251,7 +189,6 @@ const LIVE_WEB_PROJECTS = [
   {
     id: 'bevuihoc',
     category: 'web',
-    featured: false,
     year: '11/2026',
     platform: 'Live Demo • EdTech App',
     title: 'Bé Vui Học — Tiếng Anh 3–6 Tuổi',
@@ -266,7 +203,6 @@ const LIVE_WEB_PROJECTS = [
   {
     id: 'anyen',
     category: 'brand',
-    featured: false,
     year: '11/2026',
     platform: 'Live Demo • Dark Editorial',
     title: 'An Yên Books — Tiệm Sách Tâm Lý',
@@ -293,18 +229,6 @@ const TECHNICAL_BUILDS = [
     actionLabel: 'Xem kiến trúc',
   },
   {
-    id: 'cenkin',
-    category: 'native',
-    year: '09/2026',
-    type: 'Prototype',
-    icon: Smartphone,
-    title: 'Cenkin — Radar 360° & Locket Check-in',
-    summary: 'Nguyên mẫu tương tác định vị bạn bè thời gian thực kiểu Zenly, widget ảnh Locket và cơ chế chạm Bump vật lý.',
-    stack: 'React • Framer Motion • Socket.io',
-    actionLabel: 'Trải nghiệm demo',
-    hasLiveDemo: true,
-  },
-  {
     id: 'aiCompany',
     category: 'native',
     year: '2026',
@@ -318,18 +242,17 @@ const TECHNICAL_BUILDS = [
 ];
 
 const FILTERS = [
-  { id: 'all', label: 'Tất cả (9)' },
+  { id: 'all', label: 'Tất cả (8)' },
   { id: 'web', label: 'Web App & PWA (3)' },
   { id: 'brand', label: 'Website Thương Hiệu (3)' },
-  { id: 'native', label: 'AI, Native & Prototype (3)' },
+  { id: 'native', label: 'AI & Native App (2)' },
 ];
 
-export default function ProjectsShowcase({ showToast }) {
+export default function ProjectsShowcase() {
   const baseUrl = import.meta.env.BASE_URL;
   const [activeFilter, setActiveFilter] = useState('all');
   const [activeLocalProject, setActiveLocalProject] = useState(null);
   const [activeDemoProject, setActiveDemoProject] = useState(null);
-  const [isCenkinTestOpen, setIsCenkinTestOpen] = useState(false);
 
   const visibleWebProjects =
     activeFilter === 'all'
@@ -343,22 +266,21 @@ export default function ProjectsShowcase({ showToast }) {
 
   return (
     <div className="space-y-8">
-      {/* Section Header + Clean Filter Bar */}
+      {/* Section Header + Clean Warm Filter Bar */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400 mb-1.5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A7234] dark:text-[#D4A962] mb-1.5">
             01 / Dự án thực chiến
           </p>
-          <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-neutral-950 dark:text-white">
+          <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#1C1915] dark:text-[#F4F0E8]">
             Sản Phẩm Web, App &amp; Tự Động Hóa
           </h2>
         </div>
 
-        {/* Clean Segmented Filter */}
         <div
           role="tablist"
           aria-label="Lọc dự án theo danh mục"
-          className="inline-flex items-center p-1 rounded-lg bg-neutral-100 dark:bg-[#131315] border border-neutral-200 dark:border-[#242428] self-start sm:self-auto max-w-full overflow-x-auto"
+          className="inline-flex items-center p-1 rounded-lg bg-[#EFEAE0] dark:bg-[#191714] border border-[#E4DDD0] dark:border-[#2C2823] self-start sm:self-auto max-w-full overflow-x-auto"
         >
           {FILTERS.map((f) => {
             const active = activeFilter === f.id;
@@ -371,8 +293,8 @@ export default function ProjectsShowcase({ showToast }) {
                 onClick={() => setActiveFilter(f.id)}
                 className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   active
-                    ? 'bg-white dark:bg-[#232328] text-neutral-950 dark:text-white shadow-xs'
-                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'
+                    ? 'bg-[#FCFBF7] dark:bg-[#292520] text-[#1C1915] dark:text-[#F4F0E8] shadow-xs'
+                    : 'text-[#6B6256] dark:text-[#9E9589] hover:text-[#1C1915] dark:hover:text-[#F4F0E8]'
                 }`}
               >
                 {f.label}
@@ -388,176 +310,151 @@ export default function ProjectsShowcase({ showToast }) {
           {visibleWebProjects.map((project) => {
             const href = project.isRelativeUrl ? `${baseUrl}${project.url}` : project.url;
             return (
-            <article
-              key={project.id}
-              className="group surface-card-interactive rounded-2xl overflow-hidden flex flex-col justify-between"
-            >
-              <div>
-                {/* Real Live Screenshot Preview — opens in-app full-screen preview */}
-                <button
-                  type="button"
-                  onClick={() => setActiveDemoProject({ ...project, resolvedUrl: href })}
-                  aria-label={`Xem trực tiếp ${project.title}`}
-                  className="block w-full text-left relative aspect-[16/10] bg-neutral-100 dark:bg-[#1A1A1D] border-b border-neutral-200 dark:border-[#242428] overflow-hidden cursor-pointer"
-                >
-                  <img
-                    src={`${baseUrl}${project.image}`}
-                    alt={`Giao diện thực tế của ${project.title}`}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-white/95 dark:bg-[#131315]/95 text-neutral-800 dark:text-neutral-200 border border-neutral-200/80 dark:border-[#2C2C32] shadow-xs">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    <span>{project.platform}</span>
-                  </span>
-                </button>
-
-                {/* Text Body */}
-                <div className="p-5 sm:p-6 space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-lg font-bold tracking-tight text-neutral-950 dark:text-white leading-snug">
-                      {project.title}
-                    </h3>
-                    <span className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500 shrink-0 pt-1">
-                      {project.year}
+              <article
+                key={project.id}
+                className="group surface-card-interactive rounded-2xl overflow-hidden flex flex-col justify-between"
+              >
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveDemoProject({ ...project, resolvedUrl: href })}
+                    aria-label={`Xem trực tiếp ${project.title}`}
+                    className="block w-full text-left relative aspect-[16/10] bg-[#EFEAE0] dark:bg-[#221F1B] border-b border-[#E4DDD0] dark:border-[#2C2823] overflow-hidden cursor-pointer"
+                  >
+                    <img
+                      src={`${baseUrl}${project.image}`}
+                      alt={`Giao diện thực tế của ${project.title}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-[#FCFBF7]/95 dark:bg-[#191714]/95 text-[#2E2922] dark:text-[#E7E1D6] border border-[#E4DDD0] dark:border-[#342F28] shadow-xs">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                      <span>{project.platform}</span>
                     </span>
-                  </div>
+                  </button>
 
-                  <p className="text-[13.5px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                    {project.description}
-                  </p>
-
-                  {/* Subtle Mono Stack Line */}
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {project.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-neutral-100 dark:bg-[#1A1A1D] text-neutral-600 dark:text-neutral-400 border border-neutral-200/70 dark:border-[#28282E]"
-                      >
-                        {tech}
+                  <div className="p-5 sm:p-6 space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-lg font-bold tracking-tight text-[#1C1915] dark:text-[#F4F0E8] leading-snug">
+                        {project.title}
+                      </h3>
+                      <span className="font-mono text-[11px] text-[#8A7F70] dark:text-[#7E766B] shrink-0 pt-1">
+                        {project.year}
                       </span>
-                    ))}
+                    </div>
+
+                    <p className="text-[13.5px] text-[#5B5349] dark:text-[#A8A095] leading-relaxed">
+                      {project.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-[#F2EDE3] dark:bg-[#221F1B] text-[#665D51] dark:text-[#ABA296] border border-[#E6DFD2] dark:border-[#302B25]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Action Bar */}
-              <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-neutral-100 dark:border-[#1E1E22] flex items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => setActiveDemoProject({ ...project, resolvedUrl: href })}
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-neutral-950 dark:text-white hover:underline underline-offset-4 cursor-pointer"
-                >
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>{project.cta}</span>
-                </button>
+                <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#EFEAE0] dark:border-[#24211D] flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setActiveDemoProject({ ...project, resolvedUrl: href })}
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#1C1915] dark:text-[#F4F0E8] hover:text-[#9A7234] dark:hover:text-[#D4A962] transition-colors cursor-pointer"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>{project.cta}</span>
+                  </button>
 
-                <div className="flex items-center gap-3">
-                  {project.secondaryUrl && (
+                  <div className="flex items-center gap-3">
+                    {project.secondaryUrl && (
+                      <a
+                        href={project.secondaryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-medium text-[#7A7063] dark:text-[#968D81] hover:text-[#1C1915] dark:hover:text-[#F4F0E8] transition-colors"
+                      >
+                        {project.secondaryLabel} ↗
+                      </a>
+                    )}
                     <a
-                      href={project.secondaryUrl}
+                      href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
+                      title="Mở trong tab trình duyệt mới"
+                      aria-label={`Mở ${project.title} trong tab mới`}
+                      className="inline-flex items-center gap-1 text-xs text-[#8A7F70] hover:text-[#1C1915] dark:hover:text-[#F4F0E8] transition-colors"
                     >
-                      {project.secondaryLabel} ↗
+                      <ExternalLink className="w-3.5 h-3.5" />
                     </a>
-                  )}
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="Mở trong tab trình duyệt mới"
-                    aria-label={`Mở ${project.title} trong tab mới`}
-                    className="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
             );
           })}
         </div>
       )}
 
-      {/* 2. NATIVE MACOS, PROTOTYPE & AI AUTOMATION INDEX */}
+      {/* 2. NATIVE MACOS & AI AUTOMATION INDEX */}
       {showNative && (
         <div className="space-y-3">
           {activeFilter === 'all' && (
             <div className="flex items-center justify-between pt-2">
-              <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-neutral-500 dark:text-neutral-400">
-                Ứng dụng Native, Prototype &amp; Hệ thống tự động hóa
+              <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-[#7A7063] dark:text-[#968D81]">
+                Ứng dụng Native macOS &amp; Hệ thống tự động hóa AI
               </h3>
-              <span className="text-xs text-neutral-400 dark:text-neutral-500 hidden sm:inline">
-                Nhấn để xem kiến trúc hoặc chạy bản tương tác
+              <span className="text-xs text-[#8A7F70] dark:text-[#7E766B] hidden sm:inline">
+                Nhấn để xem chi tiết kiến trúc kỹ thuật
               </span>
             </div>
           )}
 
-          <div className="surface-card rounded-2xl divide-y divide-neutral-200 dark:divide-[#242428] overflow-hidden">
+          <div className="surface-card rounded-2xl divide-y divide-[#E4DDD0] dark:divide-[#2C2823] overflow-hidden">
             {TECHNICAL_BUILDS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.id}
-                  className="p-5 sm:px-6 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-neutral-50/80 dark:hover:bg-[#18181B] transition-colors"
+                  className="p-5 sm:px-6 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#F5F1E8] dark:hover:bg-[#1E1C18] transition-colors"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
-                    <div className="w-9 h-9 rounded-lg bg-neutral-100 dark:bg-[#1E1E22] border border-neutral-200/80 dark:border-[#2C2C32] flex items-center justify-center text-neutral-700 dark:text-neutral-300 shrink-0 mt-0.5">
+                    <div className="w-9 h-9 rounded-lg bg-[#EFEAE0] dark:bg-[#24211D] border border-[#E4DDD0] dark:border-[#342F28] flex items-center justify-center text-[#5B5349] dark:text-[#C5BDB1] shrink-0 mt-0.5">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="space-y-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                        <h4 className="text-sm sm:text-[15px] font-bold text-neutral-950 dark:text-white">
+                        <h4 className="text-sm sm:text-[15px] font-bold text-[#1C1915] dark:text-[#F4F0E8]">
                           {item.title}
                         </h4>
-                        <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-neutral-100 dark:bg-[#1E1E22] text-neutral-600 dark:text-neutral-400">
+                        <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#EFEAE0] dark:bg-[#24211D] text-[#6B6256] dark:text-[#ABA296]">
                           {item.type}
                         </span>
-                        <span className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
+                        <span className="font-mono text-[11px] text-[#8A7F70] dark:text-[#7E766B]">
                           {item.year}
                         </span>
                       </div>
-                      <p className="text-xs sm:text-[13px] text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
+                      <p className="text-xs sm:text-[13px] text-[#5B5349] dark:text-[#A8A095] leading-relaxed max-w-2xl">
                         {item.summary}
                       </p>
-                      <p className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500 pt-0.5">
+                      <p className="font-mono text-[11px] text-[#8A7F70] dark:text-[#7E766B] pt-0.5">
                         {item.stack}
                       </p>
                     </div>
                   </div>
 
-                  {/* Clean Action Buttons */}
                   <div className="flex flex-wrap items-center gap-2 shrink-0 md:pl-0">
-                    {item.hasLiveDemo ? (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => setIsCenkinTestOpen(true)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 hover:opacity-85 transition-opacity cursor-pointer"
-                        >
-                          <Radio className="w-3.5 h-3.5" />
-                          <span>Chạy thử demo</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setActiveLocalProject(LOCAL_PROJECTS.cenkin)}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-[#1A1A1D] border border-neutral-200 dark:border-[#2C2C32] text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors cursor-pointer"
-                        >
-                          <span>Kiến trúc</span>
-                        </button>
-                      </>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setActiveLocalProject(LOCAL_PROJECTS[item.id])}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-[#1A1A1D] border border-neutral-200 dark:border-[#2C2C32] text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors cursor-pointer"
-                      >
-                        <Eye className="w-3.5 h-3.5 text-neutral-500" />
-                        <span>{item.actionLabel}</span>
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => setActiveLocalProject(LOCAL_PROJECTS[item.id])}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#FCFBF7] dark:bg-[#221F1B] border border-[#DFD7C8] dark:border-[#342F28] text-[#1C1915] dark:text-[#F4F0E8] hover:border-[#C5B9A5] dark:hover:border-[#4A433A] transition-colors cursor-pointer"
+                    >
+                      <Eye className="w-3.5 h-3.5 text-[#9A7234] dark:text-[#D4A962]" />
+                      <span>{item.actionLabel}</span>
+                    </button>
                   </div>
                 </div>
               );
@@ -566,21 +463,12 @@ export default function ProjectsShowcase({ showToast }) {
         </div>
       )}
 
-      {/* Architecture Modal */}
       <LocalProjectModal
         project={activeLocalProject}
         isOpen={Boolean(activeLocalProject)}
         onClose={() => setActiveLocalProject(null)}
       />
 
-      {/* Interactive Cenkin Prototype Modal */}
-      <CenkinTestModal
-        isOpen={isCenkinTestOpen}
-        onClose={() => setIsCenkinTestOpen(false)}
-        showToast={showToast}
-      />
-
-      {/* Full-Screen Mobile-Friendly Live Demo Preview Modal */}
       <DemoPreviewModal
         project={activeDemoProject}
         isOpen={Boolean(activeDemoProject)}

@@ -77,21 +77,21 @@ export default function DemoPreviewModal({ project, isOpen, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
-          className="fixed inset-0 !m-0 z-[100] flex flex-col bg-[#FAFAFA] dark:bg-[#0B0B0C]"
+          className="fixed inset-0 !m-0 z-[100] flex flex-col bg-[#F7F4EC] dark:bg-[#11100E]"
           role="dialog"
           aria-modal="true"
           aria-label={`Xem trực tiếp ${project.title}`}
         >
           {/* Sticky Top Navigation Bar — thumb-friendly on mobile */}
           <header
-            className="h-14 shrink-0 px-3 sm:px-5 bg-white dark:bg-[#131315] border-b border-neutral-200 dark:border-[#242428] flex items-center justify-between gap-2 sm:gap-4"
+            className="h-14 shrink-0 px-3 sm:px-5 bg-[#FCFBF7] dark:bg-[#191714] border-b border-[#E4DDD0] dark:border-[#2C2823] flex items-center justify-between gap-2 sm:gap-4"
             style={{ paddingTop: 'env(safe-area-inset-top)' }}
           >
             {/* Left: Clear Back Button */}
             <button
               type="button"
               onClick={handleManualClose}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 hover:opacity-85 active:scale-[0.98] transition-all shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#1C1915] text-[#F7F4EC] dark:bg-[#F4F0E8] dark:text-[#11100E] hover:opacity-85 active:scale-[0.98] transition-all shrink-0 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Quay lại</span>

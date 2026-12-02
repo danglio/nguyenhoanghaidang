@@ -63,14 +63,14 @@ export default function CertificatesSection({ showToast }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400 mb-1.5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A7234] dark:text-[#D4A962] mb-1.5">
             02 / Chứng nhận chuyên môn
           </p>
-          <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-neutral-950 dark:text-white">
+          <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#1C1915] dark:text-[#F4F0E8]">
             Chứng Chỉ Đã Xác Thực
           </h2>
         </div>
-        <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+        <p className="text-xs sm:text-sm text-[#7A7063] dark:text-[#968D81]">
           FPT University &amp; MCI Academy • Có sẵn bản PDF gốc
         </p>
       </div>
@@ -128,7 +128,7 @@ export default function CertificatesSection({ showToast }) {
                     {cert.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-neutral-100 dark:bg-[#1A1A1D] text-neutral-600 dark:text-neutral-400 border border-neutral-200/70 dark:border-[#28282E]"
+                        className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-[#F2EDE3] dark:bg-[#221F1B] text-[#665D51] dark:text-[#ABA296] border border-[#E6DFD2] dark:border-[#302B25]"
                       >
                         {skill}
                       </span>
@@ -138,7 +138,7 @@ export default function CertificatesSection({ showToast }) {
               </div>
 
               {/* Actions */}
-              <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-neutral-100 dark:border-[#1E1E22] flex items-center justify-between gap-2">
+              <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#EFEAE0] dark:border-[#24211D] flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedCert(cert)}

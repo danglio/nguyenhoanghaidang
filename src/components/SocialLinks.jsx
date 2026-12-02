@@ -120,14 +120,14 @@ export default function SocialLinks({ showToast }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400 mb-1.5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A7234] dark:text-[#D4A962] mb-1.5">
             04 / Kênh chính thức &amp; Liên hệ
           </p>
-          <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-neutral-950 dark:text-white">
+          <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#1C1915] dark:text-[#F4F0E8]">
             Kết Nối Với Lio
           </h2>
         </div>
-        <p className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
+        <p className="font-mono text-[11px] text-[#8A7F70] dark:text-[#7E766B]">
           Số liệu đối chiếu trực tiếp T12/2026
         </p>
       </div>
@@ -149,7 +149,7 @@ export default function SocialLinks({ showToast }) {
                 className="flex items-start gap-3.5 min-w-0 flex-1"
               >
                 <div
-                  className={`w-10 h-10 rounded-lg bg-neutral-100 dark:bg-[#1A1A1D] border border-neutral-200/80 dark:border-[#2C2C32] flex items-center justify-center shrink-0 mt-0.5 ${ch.iconTint}`}
+                  className={`w-10 h-10 rounded-lg bg-[#EFEAE0] dark:bg-[#221F1B] border border-[#E4DDD0] dark:border-[#302B25] flex items-center justify-center shrink-0 mt-0.5 ${ch.iconTint}`}
                 >
                   <Icon className="w-5 h-5" />
                 </div>

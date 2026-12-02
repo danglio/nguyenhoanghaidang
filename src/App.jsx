@@ -54,7 +54,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#FAFAFA] dark:bg-[#0B0B0C] text-neutral-900 dark:text-neutral-100 transition-colors duration-200">
+    <div className="min-h-screen flex flex-col justify-between bg-[#F7F4EC] dark:bg-[#11100E] text-[#1C1915] dark:text-[#F4F0E8] transition-colors duration-200">
       <Navbar
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -72,12 +72,12 @@ export default function App() {
         />
       </main>
 
-      <footer className="border-t border-neutral-200 dark:border-[#242428] mt-16">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+      <footer className="border-t border-[#E4DDD0] dark:border-[#2C2823] mt-16">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6B6256] dark:text-[#9E9589]">
           <p>
             © {new Date().getFullYear()} {profile.personal.fullName || 'Nguyen Hoang Hai Dang (Lio)'}
           </p>
-          <p className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
+          <p className="font-mono text-[11px] text-[#8A7F70] dark:text-[#7E766B]">
             TP. Hồ Chí Minh • HUIT • Cập nhật T12/2026
           </p>
         </div>

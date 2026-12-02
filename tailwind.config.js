@@ -9,34 +9,29 @@ export default {
     extend: {
       fontFamily: {
         sans: [
-          'Inter',
+          '"Be Vietnam Pro"',
           '-apple-system',
           'BlinkMacSystemFont',
           '"Segoe UI"',
           'Roboto',
           'Helvetica',
           'Arial',
-          'sans-serif'
+          'sans-serif',
+        ],
+        mono: [
+          '"JetBrains Mono"',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'monospace',
         ],
         serif: [
           'Cinzel',
-          'Trajan Pro',
-          'Bodoni MT',
           'Georgia',
-          'serif'
+          'serif',
         ],
       },
-      animation: {
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 6s ease-in-out infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
-        }
-      }
     },
   },
   plugins: [],
-}
+};

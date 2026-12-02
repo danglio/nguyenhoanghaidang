@@ -1,8 +1,14 @@
-import React from 'react';
-import { Sun, Moon, Share2, Send } from 'lucide-react';
-import { motion } from 'framer-motion';
-
+import React, { useState } from 'react';
+import { Sun, Moon, Share2, Menu, X } from 'lucide-react';
 import { DangLioFullLogo } from './DangLioLogo';
+
+const NAV_ITEMS = [
+  { href: '#home', label: 'Giới thiệu' },
+  { href: '#projects', label: 'Dự án' },
+  { href: '#certificates', label: 'Chứng nhận' },
+  { href: '#skills', label: 'Kỹ năng' },
+  { href: '#socials', label: 'Kênh & Liên hệ' },
+];
 
 export default function Navbar({
   theme,
@@ -11,99 +17,114 @@ export default function Navbar({
   onOpenContact,
   fullName = '',
 }) {
-  return (
-    <header className="sticky top-0 z-40 w-full glass-nav border-b border-neutral-200/60 dark:border-neutral-800/60 transition-colors duration-300 backdrop-blur-xl">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Brand / Logo Đăng LIO with Neon Dot */}
-        <div className="flex items-center space-x-3">
-          <a
-            href="#home"
-            className="focus:outline-none"
-            title={fullName || 'Đăng LIO Portfolio'}
-          >
-            <DangLioFullLogo />
-          </a>
-        </div>
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-        {/* Centered Dock / Pill Navigation Menu (Desktop) */}
-        <nav className="hidden md:flex items-center p-1 rounded-full bg-neutral-200/50 dark:bg-neutral-900/60 border border-neutral-300/60 dark:border-white/10 backdrop-blur-md shadow-sm text-xs font-semibold shrink-0">
-          <a
-            href="#home"
-            className="px-3.5 py-1.5 rounded-full whitespace-nowrap text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
-          >
-            Giới thiệu
-          </a>
-          <a
-            href="#projects"
-            className="px-3.5 py-1.5 rounded-full whitespace-nowrap text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
-          >
-            Dự án
-          </a>
-          <a
-            href="#certificates"
-            className="px-3.5 py-1.5 rounded-full whitespace-nowrap text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
-          >
-            Chứng nhận
-          </a>
-          <a
-            href="#skills"
-            className="px-3.5 py-1.5 rounded-full whitespace-nowrap text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
-          >
-            Kỹ năng
-          </a>
-          <a
-            href="#socials"
-            className="px-3.5 py-1.5 rounded-full whitespace-nowrap text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-white/10 transition-all"
-          >
-            Mạng xã hội
-          </a>
+  return (
+    <header className="sticky top-0 z-40 w-full bg-[#FAFAFA]/90 dark:bg-[#0B0B0C]/90 backdrop-blur-md border-b border-neutral-200/90 dark:border-[#242428] transition-colors duration-200">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        {/* Brand */}
+        <a
+          href="#home"
+          className="focus:outline-none shrink-0"
+          title={fullName || 'Đăng Lio Portfolio'}
+        >
+          <DangLioFullLogo />
+        </a>
+
+        {/* Desktop Navigation */}
+        <nav
+          aria-label="Điều hướng chính"
+          className="hidden md:flex items-center gap-7 text-[13px] font-medium text-neutral-600 dark:text-neutral-400"
+        >
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="whitespace-nowrap hover:text-neutral-950 dark:hover:text-white transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        {/* Action Buttons */}
-        <div className="flex items-center space-x-2">
-          {/* Share Button */}
+        {/* Actions */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {onShare && (
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+            <button
+              type="button"
               onClick={onShare}
               title="Sao chép liên kết trang"
-              className="p-2.5 rounded-xl text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all"
+              aria-label="Sao chép liên kết trang"
+              className="p-2 rounded-lg text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/60 dark:hover:bg-neutral-800/70 transition-colors cursor-pointer"
             >
               <Share2 className="w-4 h-4" />
-            </motion.button>
+            </button>
           )}
 
-          {/* Theme Toggle Button */}
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+          <button
+            type="button"
             onClick={onToggleTheme}
-            title={theme === 'dark' ? 'Chuyển sang chế độ Sáng' : 'Chuyển sang chế độ Tối'}
-            className="p-2.5 rounded-xl text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all"
+            title={theme === 'dark' ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối'}
+            aria-label="Chuyển đổi giao diện Sáng/Tối"
+            className="p-2 rounded-lg text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/60 dark:hover:bg-neutral-800/70 transition-colors cursor-pointer"
           >
             {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-amber-400" />
+              <Sun className="w-4 h-4" />
             ) : (
-              <Moon className="w-4 h-4 text-neutral-700" />
+              <Moon className="w-4 h-4" />
             )}
-          </motion.button>
+          </button>
 
-          {/* Primary CTA: Hợp tác */}
           {onOpenContact && (
-            <motion.button
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
+            <button
+              type="button"
               onClick={onOpenContact}
-              title="Gửi lời mời hợp tác & booking"
-              className="flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-all"
+              className="hidden sm:inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 hover:opacity-85 transition-opacity cursor-pointer"
             >
-              <Send className="w-3.5 h-3.5" />
-              <span>Hợp tác</span>
-            </motion.button>
+              Hợp tác
+            </button>
           )}
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Mở menu điều hướng"
+            aria-expanded={mobileMenuOpen}
+            className="md:hidden p-2 rounded-lg text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/70 transition-colors cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-neutral-200 dark:border-[#242428] bg-[#FAFAFA] dark:bg-[#0B0B0C] px-5 py-3 space-y-1">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block py-2 text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white"
+            >
+              {item.label}
+            </a>
+          ))}
+          {onOpenContact && (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenContact();
+              }}
+              className="w-full mt-2 py-2.5 rounded-lg text-xs font-semibold bg-neutral-900 text-white dark:bg-white dark:text-neutral-950"
+            >
+              Gửi lời mời hợp tác
+            </button>
+          )}
+        </div>
+      )}
     </header>
   );
 }

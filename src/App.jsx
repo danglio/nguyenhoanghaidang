@@ -1,30 +1,25 @@
 import React, { useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
-import AmbientBackground from './components/AmbientBackground';
 import Navbar from './components/Navbar';
 import ContactModal from './components/ContactModal';
 import Toast from './components/Toast';
 import CleanPortfolioLayout from './components/layouts/CleanPortfolioLayout';
 import { useProfileData } from './hooks/useProfileData';
-import { Heart } from 'lucide-react';
 
 export default function App() {
   const { profile } = useProfileData();
 
-  // Light Mode is active by default
+  // Light Mode active by default for clean Swiss readability
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
-      const savedTheme = localStorage.getItem('personal_theme_v3');
+      const savedTheme = localStorage.getItem('personal_theme_v4');
       if (savedTheme) return savedTheme;
     }
     return 'light';
   });
 
-  // Contact Modal & Toast state
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [toast, setToast] = useState(null);
 
-  // Apply theme to document
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
@@ -34,48 +29,32 @@ export default function App() {
       root.classList.remove('dark');
       document.body.classList.remove('dark');
     }
-    localStorage.setItem('personal_theme_v3', theme);
+    localStorage.setItem('personal_theme_v4', theme);
   }, [theme]);
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  // Trigger celebration confetti
-  const triggerConfetti = () => {
-    confetti({
-      particleCount: 50,
-      spread: 60,
-      origin: { y: 0.7 },
-      colors: ['#06b6d4', '#6366f1', '#ec4899', '#3b82f6'],
-    });
-  };
-
-  // Handle Share Link
   const handleShare = async () => {
     try {
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(window.location.href);
       }
-      triggerConfetti();
       setToast({
-        message: 'Đã sao chép liên kết trang vào clipboard!',
+        message: 'Đã sao chép liên kết trang cá nhân vào clipboard.',
         type: 'success',
       });
     } catch {
       setToast({
-        message: 'Không thể sao chép liên kết, vui lòng copy từ thanh địa chỉ!',
+        message: 'Không thể sao chép liên kết, vui lòng copy từ thanh địa chỉ.',
         type: 'error',
       });
     }
   };
 
   return (
-    <div className="min-h-screen relative flex flex-col justify-between bg-[#f8fafc] dark:bg-[#0c0c0e] text-neutral-900 dark:text-neutral-100 selection:bg-cyan-500 selection:text-white dark:selection:bg-cyan-400 dark:selection:text-neutral-950 transition-colors duration-300">
-      {/* Subtle Ambient Mesh Glow Background */}
-      <AmbientBackground />
-
-      {/* Top Sticky Clean Navbar */}
+    <div className="min-h-screen flex flex-col justify-between bg-[#FAFAFA] dark:bg-[#0B0B0C] text-neutral-900 dark:text-neutral-100 transition-colors duration-200">
       <Navbar
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -84,8 +63,7 @@ export default function App() {
         fullName={profile.personal.fullName}
       />
 
-      {/* Main Single Clean Portfolio Layout */}
-      <main className="relative z-10 flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+      <main className="flex-1 max-w-5xl mx-auto w-full px-5 sm:px-8 py-8 sm:py-12">
         <CleanPortfolioLayout
           profile={profile}
           onOpenContact={() => setIsContactOpen(true)}
@@ -94,30 +72,23 @@ export default function App() {
         />
       </main>
 
-      {/* Minimalist Professional Footer */}
-      <footer className="relative z-10 py-8 text-center text-xs text-neutral-400 dark:text-neutral-500 border-t border-neutral-200/40 dark:border-neutral-800/40 mt-12">
-        <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="flex items-center space-x-1.5">
-            <span>© {new Date().getFullYear()} {profile.personal.fullName || 'Nguyễn Hoàng Hải Đăng (Lio)'}.</span>
-            <span className="hidden sm:inline">• Thiết kế với</span>
-            <Heart className="w-3.5 h-3.5 text-rose-500 inline fill-rose-500" />
-            <span className="hidden sm:inline">Creative Code & Digital Storytelling.</span>
+      <footer className="border-t border-neutral-200 dark:border-[#242428] mt-16">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+          <p>
+            © {new Date().getFullYear()} {profile.personal.fullName || 'Nguyễn Hoàng Hải Đăng (Lio)'}
           </p>
-
-          <p className="text-[11px] text-neutral-400 dark:text-neutral-500">
-            HUIT TP.HCM • Sẵn sàng nhận dự án & cơ hội hợp tác
+          <p className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
+            TP. Hồ Chí Minh • HUIT • Cập nhật T12/2026
           </p>
         </div>
       </footer>
 
-      {/* Contact & Collaboration Modal */}
       <ContactModal
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}
         showToast={setToast}
       />
 
-      {/* Global Toast Notification */}
       <Toast toast={toast} onClose={() => setToast(null)} />
     </div>
   );

@@ -75,7 +75,7 @@ export default function App() {
       <footer className="border-t border-neutral-200 dark:border-[#242428] mt-16">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
           <p>
-            © {new Date().getFullYear()} {profile.personal.fullName || 'Nguyễn Hoàng Hải Đăng (Lio)'}
+            © {new Date().getFullYear()} {profile.personal.fullName || 'Nguyen Hoang Hai Dang (Lio)'}
           </p>
           <p className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
             TP. Hồ Chí Minh • HUIT • Cập nhật T12/2026

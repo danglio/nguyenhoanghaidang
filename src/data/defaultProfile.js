@@ -1,7 +1,7 @@
 export const DEFAULT_PROFILE = {
   personal: {
     avatarUrl: `${import.meta.env.BASE_URL}avatar.jpg`,
-    fullName: "Nguyễn Hoàng Hải Đăng (Lio)",
+    fullName: "Nguyen Hoang Hai Dang (Lio)",
     title: "Creative Technologist, Web Builder & AI Content Creator",
     roles: [
       "Creative Technologist & Web Builder",
@@ -84,12 +84,12 @@ export const DEFAULT_PROFILE = {
   stats: [
     {
       id: "stat-projects",
-      value: "6+",
-      rawNumber: 6,
-      label: "Sản phẩm Web & App Thực Chiến",
+      value: "5",
+      rawNumber: 5,
+      label: "Dự án & Sản phẩm Tiêu Biểu",
       icon: "Rocket",
       trend: "Live 2026",
-      desc: "NOVA PWA • Uống Gì • INFOR ARENA • BreeCorner • DynamicMac",
+      desc: "NOVA PWA • Uống Gì • DynamicMac • Cenkin • AI Pipeline",
     },
     {
       id: "stat-followers",
@@ -135,22 +135,6 @@ export const DEFAULT_PROFILE = {
       url: "https://danglio.github.io/homnayuonggilio/",
       stats: "Live Web App • Gacha CS2 & FIFA • Chơi Ngay",
       description: "Ứng dụng web mở hòm CS2 & thẻ cầu thủ FIFA Online giải cứu cơn phân vân chọn đồ uống, âm thanh sống động",
-    },
-    {
-      id: "link-inforarena",
-      platform: "website",
-      title: "INFOR ARENA: Đấu Trường Thông Tin (NCKH)",
-      url: "https://danglio.github.io/inforarena/",
-      stats: "Live Web App • React + TypeScript • NCKH",
-      description: "Nền tảng Web App đấu trường trắc nghiệm & nhận thức thông tin chính thống cho dự án Nghiên cứu Khoa học",
-    },
-    {
-      id: "link-reecorner",
-      platform: "website",
-      title: "BreeCorner × Conan Shop (Live Store)",
-      url: "https://reecorner.vercel.app/",
-      stats: "Live on Vercel • Cửa Hàng & Tra Cứu Đơn",
-      description: "Website thương mại & tra cứu đơn hàng thẻ bài, vật phẩm sưu tầm Conan xây dựng bằng React, TypeScript & Vercel",
     },
     {
       id: "link-youtube",

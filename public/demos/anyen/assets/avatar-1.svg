@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="60" fill="#EFE8DA"/>
+  <circle cx="60" cy="48" r="22" fill="#8C6D58"/>
+  <ellipse cx="60" cy="98" rx="36" ry="24" fill="#2C1810"/>
+  <circle cx="60" cy="46" r="18" fill="#F3EFE6"/>
+  <!-- Hair style -->
+  <path d="M42 46C42 34 50 26 60 26C70 26 78 34 78 46C78 52 74 54 74 48C70 38 50 38 46 48C46 54 42 52 42 46Z" fill="#3D251B"/>
+  <circle cx="48" cy="80" r="12" fill="#C5A059" opacity="0.3"/>
+</svg>

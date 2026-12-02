@@ -39,7 +39,7 @@ export default function CleanPortfolioLayout({
               </p>
 
               <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.03em] leading-[1.14] text-neutral-950 dark:text-white">
-                {profile.personal?.fullName || 'Nguyễn Hoàng Hải Đăng (Lio)'}
+                {profile.personal?.fullName || 'Nguyen Hoang Hai Dang (Lio)'}
               </h1>
 
               <p className="text-[15px] sm:text-base text-neutral-600 dark:text-neutral-400 leading-[1.7] max-w-2xl">

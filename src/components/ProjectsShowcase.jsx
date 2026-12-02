@@ -216,34 +216,6 @@ const LIVE_WEB_PROJECTS = [
     secondaryLabel: 'Fanpage',
     stack: ['React 18', 'Framer Motion', 'Tailwind CSS', 'Web Audio'],
   },
-  {
-    id: 'inforarena',
-    category: 'web',
-    featured: false,
-    year: '11/2026',
-    platform: 'GitHub Pages • NCKH',
-    title: 'INFOR ARENA: Đấu Trường Thông Tin',
-    description:
-      'Web App tương tác thuộc đề tài Nghiên cứu Khoa học (NCKH) về kiểm chứng và đánh giá độ chuẩn xác thông tin chính thống với 50 tình huống phản biện thực tế.',
-    image: 'projects/inforarena.jpg',
-    url: 'https://danglio.github.io/inforarena/',
-    cta: 'Mở INFOR ARENA',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'NCKH'],
-  },
-  {
-    id: 'reecorner',
-    category: 'web',
-    featured: false,
-    year: '10/2026',
-    platform: 'Vercel • Client Store',
-    title: 'BreeCorner × Conan Shop',
-    description:
-      'Website cửa hàng và hệ thống tra cứu đơn hàng thẻ bài, vật phẩm sưu tầm Conan — triển khai thực tế trên Vercel tối ưu tốc độ tải trên điện thoại.',
-    image: 'projects/reecorner.jpg',
-    url: 'https://reecorner.vercel.app/',
-    cta: 'Xem cửa hàng live',
-    stack: ['React', 'TypeScript', 'Order Tracker', 'Vercel'],
-  },
 ];
 
 const TECHNICAL_BUILDS = [
@@ -284,8 +256,8 @@ const TECHNICAL_BUILDS = [
 ];
 
 const FILTERS = [
-  { id: 'all', label: 'Tất cả (7)' },
-  { id: 'web', label: 'Web App & PWA (4)' },
+  { id: 'all', label: 'Tất cả (5)' },
+  { id: 'web', label: 'Web App & PWA (2)' },
   { id: 'native', label: 'AI, Native & Prototype (3)' },
 ];
 

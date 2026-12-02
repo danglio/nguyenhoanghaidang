@@ -4,7 +4,7 @@ import { X, Maximize2 } from 'lucide-react';
 
 export default function ProfilePhotoFrame({ personal, className = '' }) {
   const avatarUrl = personal?.avatarUrl || `${import.meta.env.BASE_URL}avatar.jpg`;
-  const fullName = personal?.fullName || 'Nguyễn Hoàng Hải Đăng (Lio)';
+  const fullName = personal?.fullName || 'Nguyen Hoang Hai Dang (Lio)';
   const [isZoomOpen, setIsZoomOpen] = useState(false);
 
   useEffect(() => {

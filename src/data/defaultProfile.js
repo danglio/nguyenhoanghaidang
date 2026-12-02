@@ -125,8 +125,8 @@ export const DEFAULT_PROFILE = {
       platform: "website",
       title: "NOVA — AI Daily Planner (Lịch Trình Cá Nhân PWA)",
       url: "https://lichtrinhcanhan.vercel.app/",
-      stats: "Live PWA • Gemini Vision OCR • Xuất .ics",
-      description: "Ứng dụng PWA quét ảnh thời khóa biểu HUIT bằng Gemini AI, tự động xếp lịch Time Blocking & xuất Apple/Google Calendar",
+      stats: "Live PWA • Zero-DB Privacy • OCR + PDF/Excel",
+      description: "Ứng dụng PWA nhập lịch từ ảnh (Gemini Vision), PDF/Excel/Word, tự động xếp Time Blocking & xuất Apple/Google Calendar bảo mật 100% trên máy",
     },
     {
       id: "link-showcase",

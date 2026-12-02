@@ -1,0 +1,23 @@
+{
+  "name": "Nguyen Hoang Hai Dang (Lio)",
+  "short_name": "Dang Lio",
+  "description": "Portfolio chính thức của Nguyen Hoang Hai Dang (Lio) — Creative Technologist, Web Builder & AI Creator.",
+  "start_url": "/nguyenhoanghaidang/",
+  "scope": "/nguyenhoanghaidang/",
+  "display": "standalone",
+  "background_color": "#181613",
+  "theme_color": "#F7F4EC",
+  "icons": [
+    {
+      "src": "/nguyenhoanghaidang/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/nguyenhoanghaidang/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

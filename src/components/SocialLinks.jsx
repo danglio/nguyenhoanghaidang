@@ -1,215 +1,198 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import {
   YouTubeIcon,
   TikTokIcon,
   FacebookIcon,
   InstagramIcon,
   GitHubIcon,
-  XTwitterIcon,
-  LinkedInIcon,
-  TelegramIcon,
-  GmailIcon,
   ZaloIcon,
-  AppleIcon,
-  WebGlobeIcon,
-  Globe,
-  Mail,
-  ArrowUpRight,
+  GmailIcon,
 } from './SocialIcons';
 
-// Platform icon & theme mapper
-const getPlatformConfig = (platform) => {
-  switch (platform?.toLowerCase()) {
-    case 'apple':
-    case 'showcase':
-      return {
-        icon: AppleIcon,
-        badgeColor: 'bg-neutral-900/10 dark:bg-white/10 text-neutral-950 dark:text-white border-neutral-300 dark:border-white/20',
-        glowColor: 'group-hover:border-neutral-500/60 dark:group-hover:border-white/50 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.25)]',
-        name: 'Apple Pro Showcase',
-      };
-    case 'youtube':
-      return {
-        icon: YouTubeIcon,
-        badgeColor: 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/25',
-        glowColor: 'group-hover:border-red-500/50 group-hover:shadow-[0_0_20px_rgba(239,68,68,0.25)]',
-        name: 'YouTube',
-      };
-    case 'tiktok':
-      return {
-        icon: TikTokIcon,
-        badgeColor: 'bg-neutral-900/10 dark:bg-white/10 text-neutral-900 dark:text-white border-neutral-300 dark:border-neutral-700',
-        glowColor: 'group-hover:border-neutral-400 dark:group-hover:border-white/40 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]',
-        name: 'TikTok',
-      };
-    case 'facebook':
-      return {
-        icon: FacebookIcon,
-        badgeColor: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/25',
-        glowColor: 'group-hover:border-blue-500/50 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.25)]',
-        name: 'Facebook',
-      };
-    case 'instagram':
-      return {
-        icon: InstagramIcon,
-        badgeColor: 'bg-pink-500/10 text-pink-600 dark:text-pink-400 border-pink-500/25',
-        glowColor: 'group-hover:border-pink-500/50 group-hover:shadow-[0_0_20px_rgba(236,72,153,0.25)]',
-        name: 'Instagram',
-      };
-    case 'github':
-      return {
-        icon: GitHubIcon,
-        badgeColor: 'bg-neutral-800/10 dark:bg-white/10 text-neutral-900 dark:text-white border-neutral-300 dark:border-neutral-700',
-        glowColor: 'group-hover:border-neutral-400 dark:group-hover:border-white/40 group-hover:shadow-[0_0_20px_rgba(140,140,140,0.2)]',
-        name: 'GitHub',
-      };
-    case 'x':
-    case 'twitter':
-      return {
-        icon: XTwitterIcon,
-        badgeColor: 'bg-neutral-800/10 dark:bg-white/10 text-neutral-900 dark:text-white border-neutral-300 dark:border-neutral-700',
-        glowColor: 'group-hover:border-neutral-400 dark:group-hover:border-white/40 group-hover:shadow-[0_0_20px_rgba(140,140,140,0.2)]',
-        name: 'X (Twitter)',
-      };
-    case 'linkedin':
-      return {
-        icon: LinkedInIcon,
-        badgeColor: 'bg-sky-600/10 text-sky-600 dark:text-sky-400 border-sky-600/25',
-        glowColor: 'group-hover:border-sky-500/50 group-hover:shadow-[0_0_20px_rgba(2,132,199,0.25)]',
-        name: 'LinkedIn',
-      };
-    case 'telegram':
-      return {
-        icon: TelegramIcon,
-        badgeColor: 'bg-sky-400/10 text-sky-500 border-sky-400/25',
-        glowColor: 'group-hover:border-sky-400/50 group-hover:shadow-[0_0_20px_rgba(56,189,248,0.25)]',
-        name: 'Telegram',
-      };
-    case 'email':
-    case 'mail':
-    case 'gmail':
-      return {
-        icon: GmailIcon,
-        badgeColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/25',
-        glowColor: 'group-hover:border-rose-500/50 group-hover:shadow-[0_0_20px_rgba(234,67,53,0.25)]',
-        name: 'Gmail',
-      };
-    case 'zalo':
-      return {
-        icon: ZaloIcon,
-        badgeColor: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/25',
-        glowColor: 'group-hover:border-blue-400 dark:group-hover:border-blue-400/40 group-hover:shadow-[0_0_20px_rgba(0,136,255,0.25)]',
-        name: 'Zalo',
-      };
-    case 'website':
-    case 'blog':
-    default:
-      return {
-        icon: WebGlobeIcon,
-        badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/25',
-        glowColor: 'group-hover:border-emerald-500/50 group-hover:shadow-[0_0_20px_rgba(16,185,129,0.25)]',
-        name: 'Website',
-      };
-  }
-};
+const CHANNELS = [
+  {
+    id: 'youtube',
+    name: 'YouTube: LioDesk AI VN',
+    handle: '@LioDeskAIVN',
+    metric: '1,620+ views • 16 subs • 6 video',
+    description: 'Góc bàn công nghệ 3D cập nhật tin nóng AI, mổ xẻ model mới & review công nghệ.',
+    url: 'https://www.youtube.com/@LioDeskAIVN',
+    icon: YouTubeIcon,
+    iconTint: 'text-red-600 dark:text-red-500',
+  },
+  {
+    id: 'tiktok',
+    name: 'TikTok Cá Nhân',
+    handle: '@nguyndang0802 (20fps)',
+    metric: '4,389 lượt thích • 226 followers',
+    description: 'Khoảnh khắc đời thường, video sáng tạo, góc nhìn Gen Z & hậu trường sản xuất.',
+    url: 'https://www.tiktok.com/@nguyndang0802',
+    icon: TikTokIcon,
+    iconTint: 'text-neutral-900 dark:text-white',
+  },
+  {
+    id: 'facebook',
+    name: 'Facebook Cá Nhân',
+    handle: 'Đăng Lio (@nguyenhoanghaidang82)',
+    metric: '433 followers',
+    description: 'Chia sẻ ảnh chụp, tiến độ dự án web và kết nối trực tiếp cùng bạn bè, đối tác.',
+    url: 'https://www.facebook.com/share/19JS9Xy3rN/',
+    icon: FacebookIcon,
+    iconTint: 'text-blue-600 dark:text-blue-500',
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    handle: '@danglio',
+    metric: '6+ repos • GitHub Pages & Vercel',
+    description: 'Kho mã nguồn và các ứng dụng Web App, PWA, NCKH đã triển khai trực tuyến.',
+    url: 'https://github.com/danglio',
+    icon: GitHubIcon,
+    iconTint: 'text-neutral-900 dark:text-white',
+  },
+  {
+    id: 'instagram',
+    name: 'Instagram',
+    handle: '@nguyenhoanghaidanglio',
+    metric: '135+ followers • 45 bài viết',
+    description: 'Lưu trữ ảnh chụp nghệ thuật, Reels và phong cách sống tại TP.HCM.',
+    url: 'https://www.instagram.com/nguyenhoanghaidanglio/',
+    icon: InstagramIcon,
+    iconTint: 'text-pink-600 dark:text-pink-500',
+  },
+  {
+    id: 'fb-fanpage',
+    name: 'Fanpage: Uống Gì Hôm Nay',
+    handle: 'Trang chính thức',
+    metric: '3 followers • Demo & Reels',
+    description: 'Kênh truyền thông chính thức cho dự án Web App Hôm Nay Uống Gì Lio.',
+    url: 'https://www.facebook.com/share/1AfnEdbkeu/',
+    icon: FacebookIcon,
+    iconTint: 'text-blue-600 dark:text-blue-500',
+  },
+  {
+    id: 'zalo',
+    name: 'Zalo Trực Tiếp',
+    handle: 'Nguyễn Hoàng Hải Đăng (Lio)',
+    metric: 'Trao đổi nhanh',
+    description: 'Nhận làm website, landing page, Web App và trao đổi hợp tác trực tiếp.',
+    url: 'https://zalo.me/0862231322',
+    icon: ZaloIcon,
+    iconTint: 'text-blue-600 dark:text-blue-400',
+  },
+  {
+    id: 'email',
+    name: 'Email Hợp Tác & Booking',
+    handle: 'contact@danglio.com',
+    metric: 'Phản hồi trong ngày',
+    description: 'Hòm thư tiếp nhận booking nội dung công nghệ, tài trợ và dự án sản phẩm số.',
+    url: 'mailto:contact@danglio.com',
+    copyValue: 'contact@danglio.com',
+    icon: GmailIcon,
+    iconTint: 'text-rose-600 dark:text-rose-500',
+  },
+];
 
-export default function SocialLinks({ links = [] }) {
-  if (!links || links.length === 0) return null;
+export default function SocialLinks({ showToast }) {
+  const [copiedId, setCopiedId] = useState(null);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.04,
-        delayChildren: 0.08,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 16 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { type: 'spring', stiffness: 320, damping: 24 },
-    },
+  const handleCopy = async (e, item) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const textToCopy = item.copyValue || item.url;
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(textToCopy);
+      }
+      setCopiedId(item.id);
+      showToast?.({
+        message: `Đã sao chép: ${textToCopy}`,
+        type: 'success',
+      });
+      setTimeout(() => setCopiedId(null), 1800);
+    } catch {
+      // ignore
+    }
   };
 
   return (
-    <section className="space-y-3">
-      {/* Section Header */}
-      <div className="flex items-center justify-between">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 flex items-center space-x-2">
-          <span>Kênh Hoạt Động & Liên Kết</span>
-          <span className="px-2 py-0.5 rounded-full bg-neutral-200/80 dark:bg-neutral-800 text-[11px] font-bold text-neutral-700 dark:text-neutral-300">
-            {links.length}
-          </span>
-        </h2>
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400 mb-1.5">
+            04 / Kênh chính thức &amp; Liên hệ
+          </p>
+          <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-neutral-950 dark:text-white">
+            Kết Nối Với Lio
+          </h2>
+        </div>
+        <p className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
+          Số liệu đối chiếu trực tiếp T12/2026
+        </p>
       </div>
 
-      {/* Responsive 2-column Grid on wider screen with luminous glow */}
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: '-40px' }}
-        className="grid grid-cols-1 sm:grid-cols-2 gap-3"
-      >
-        {links.map((link) => {
-          const config = getPlatformConfig(link.platform);
-          const Icon = config.icon;
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        {CHANNELS.map((ch) => {
+          const Icon = ch.icon;
+          const isCopied = copiedId === ch.id;
 
           return (
-            <motion.a
-              key={link.id}
-              variants={itemVariants}
-              whileHover={{ y: -4, scale: 1.015 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: 'spring', stiffness: 450, damping: 22 }}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`group glass-card p-3.5 sm:p-4 rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 shadow-sm transition-all flex items-center justify-between glow-card ${config.glowColor}`}
+            <div
+              key={ch.id}
+              className="group surface-card-interactive rounded-xl p-4 sm:p-5 flex items-start justify-between gap-3"
             >
-              <div className="flex items-center space-x-3.5 min-w-0">
-                {/* Platform Icon Box with 3D Pop */}
+              <a
+                href={ch.url}
+                target={ch.url.startsWith('mailto:') ? undefined : '_blank'}
+                rel={ch.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                className="flex items-start gap-3.5 min-w-0 flex-1"
+              >
                 <div
-                  className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center border shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-sm ${config.badgeColor}`}
+                  className={`w-10 h-10 rounded-lg bg-neutral-100 dark:bg-[#1A1A1D] border border-neutral-200/80 dark:border-[#2C2C32] flex items-center justify-center shrink-0 mt-0.5 ${ch.iconTint}`}
                 >
                   <Icon className="w-5 h-5" />
                 </div>
 
-                {/* Content */}
-                <div className="min-w-0 pr-1">
-                  <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-black dark:group-hover:text-white truncate">
-                    {link.title}
-                  </h3>
-                  {link.stats && (
-                    <div className="inline-flex items-center gap-1.5 my-0.5 text-[10px] font-mono font-bold text-cyan-700 dark:text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded-md border border-cyan-500/20">
-                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
-                      <span>{link.stats}</span>
-                    </div>
-                  )}
-                  {link.description && (
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate mt-0.5 font-normal">
-                      {link.description}
-                    </p>
-                  )}
-                </div>
-              </div>
+                <div className="min-w-0 space-y-1">
+                  <div className="flex items-center gap-1.5">
+                    <h3 className="text-sm font-bold text-neutral-950 dark:text-white truncate group-hover:underline underline-offset-4">
+                      {ch.name}
+                    </h3>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </div>
 
-              {/* Arrow Indicator */}
-              <div className="shrink-0 pl-2">
-                <div className="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-400 dark:text-neutral-500 group-hover:text-white group-hover:bg-neutral-900 dark:group-hover:bg-white dark:group-hover:text-neutral-950 transition-all shadow-sm">
-                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
+                    <span>{ch.handle}</span>
+                    <span className="text-neutral-300 dark:text-neutral-700">•</span>
+                    <span className="text-neutral-700 dark:text-neutral-300 font-medium">
+                      {ch.metric}
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed line-clamp-2 pt-0.5">
+                    {ch.description}
+                  </p>
                 </div>
-              </div>
-            </motion.a>
+              </a>
+
+              <button
+                type="button"
+                onClick={(e) => handleCopy(e, ch)}
+                title="Sao chép liên kết"
+                aria-label={`Sao chép liên kết ${ch.name}`}
+                className="p-2 rounded-lg text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-[#1E1E22] transition-colors shrink-0 cursor-pointer"
+              >
+                {isCopied ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+              </button>
+            </div>
           );
         })}
-      </motion.div>
-    </section>
+      </div>
+    </div>
   );
 }

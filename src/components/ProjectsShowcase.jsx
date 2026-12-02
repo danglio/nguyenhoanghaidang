@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   ArrowUpRight,
+  ExternalLink,
   Eye,
   Radio,
   Laptop,
@@ -9,6 +10,7 @@ import {
 } from 'lucide-react';
 import LocalProjectModal from './LocalProjectModal';
 import CenkinTestModal from './CenkinTestModal';
+import DemoPreviewModal from './DemoPreviewModal';
 
 export const LOCAL_PROJECTS = {
   dynamicMac: {
@@ -326,6 +328,7 @@ export default function ProjectsShowcase({ showToast }) {
   const baseUrl = import.meta.env.BASE_URL;
   const [activeFilter, setActiveFilter] = useState('all');
   const [activeLocalProject, setActiveLocalProject] = useState(null);
+  const [activeDemoProject, setActiveDemoProject] = useState(null);
   const [isCenkinTestOpen, setIsCenkinTestOpen] = useState(false);
 
   const visibleWebProjects =
@@ -390,12 +393,12 @@ export default function ProjectsShowcase({ showToast }) {
               className="group surface-card-interactive rounded-2xl overflow-hidden flex flex-col justify-between"
             >
               <div>
-                {/* Real Live Screenshot Preview */}
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block relative aspect-[16/10] bg-neutral-100 dark:bg-[#1A1A1D] border-b border-neutral-200 dark:border-[#242428] overflow-hidden"
+                {/* Real Live Screenshot Preview — opens in-app full-screen preview */}
+                <button
+                  type="button"
+                  onClick={() => setActiveDemoProject({ ...project, resolvedUrl: href })}
+                  aria-label={`Xem trực tiếp ${project.title}`}
+                  className="block w-full text-left relative aspect-[16/10] bg-neutral-100 dark:bg-[#1A1A1D] border-b border-neutral-200 dark:border-[#242428] overflow-hidden cursor-pointer"
                 >
                   <img
                     src={`${baseUrl}${project.image}`}
@@ -407,7 +410,7 @@ export default function ProjectsShowcase({ showToast }) {
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     <span>{project.platform}</span>
                   </span>
-                </a>
+                </button>
 
                 {/* Text Body */}
                 <div className="p-5 sm:p-6 space-y-3">
@@ -440,26 +443,37 @@ export default function ProjectsShowcase({ showToast }) {
 
               {/* Action Bar */}
               <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-neutral-100 dark:border-[#1E1E22] flex items-center justify-between gap-3">
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-neutral-950 dark:text-white hover:underline underline-offset-4"
+                <button
+                  type="button"
+                  onClick={() => setActiveDemoProject({ ...project, resolvedUrl: href })}
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-neutral-950 dark:text-white hover:underline underline-offset-4 cursor-pointer"
                 >
+                  <Eye className="w-3.5 h-3.5" />
                   <span>{project.cta}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                </button>
 
-                {project.secondaryUrl && (
+                <div className="flex items-center gap-3">
+                  {project.secondaryUrl && (
+                    <a
+                      href={project.secondaryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
+                    >
+                      {project.secondaryLabel} ↗
+                    </a>
+                  )}
                   <a
-                    href={project.secondaryUrl}
+                    href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
+                    title="Mở trong tab trình duyệt mới"
+                    aria-label={`Mở ${project.title} trong tab mới`}
+                    className="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
                   >
-                    {project.secondaryLabel} ↗
+                    <ExternalLink className="w-3.5 h-3.5" />
                   </a>
-                )}
+                </div>
               </div>
             </article>
             );
@@ -564,6 +578,13 @@ export default function ProjectsShowcase({ showToast }) {
         isOpen={isCenkinTestOpen}
         onClose={() => setIsCenkinTestOpen(false)}
         showToast={showToast}
+      />
+
+      {/* Full-Screen Mobile-Friendly Live Demo Preview Modal */}
+      <DemoPreviewModal
+        project={activeDemoProject}
+        isOpen={Boolean(activeDemoProject)}
+        onClose={() => setActiveDemoProject(null)}
       />
     </div>
   );

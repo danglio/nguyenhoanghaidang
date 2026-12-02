@@ -1,8 +1,8 @@
 import React from 'react';
 
 /**
- * Dang Lio — Clean Geometric Swiss Monogram (DL)
- * Synchronized with favicon.svg and app icon.
+ * Dang Lio — Geometric Studio Mark (Concept C)
+ * Abstract L + D quarter-arch monogram synchronized with app icon & favicon.
  */
 export function DangLioEmblem({ className = 'w-8 h-8' }) {
   return (
@@ -21,24 +21,12 @@ export function DangLioEmblem({ className = 'w-8 h-8' }) {
         rx="112"
         className="fill-[#1C1915] dark:fill-[#F4F0E8]"
       />
-      <rect
-        x="28"
-        y="28"
-        width="456"
-        height="456"
-        rx="100"
-        fill="none"
-        stroke="#D4A962"
-        strokeOpacity="0.32"
-        strokeWidth="4"
-      />
       <path
-        d="M104 148 H172 C238 148 280 190 280 256 C280 322 238 364 172 364 H104 Z M142 182 V330 H170 C216 330 242 301 242 256 C242 211 216 182 170 182 Z"
+        d="M148 124 H212 V312 H368 V376 H148 Z"
         className="fill-[#F7F4EC] dark:fill-[#141210]"
-        fillRule="evenodd"
       />
       <path
-        d="M306 148 H344 V330 H408 V364 H306 Z"
+        d="M254 124 H270 C338 124 384 170 384 238 V266 H322 V240 C322 204 298 184 266 184 H254 Z"
         className="fill-[#D4A962] dark:fill-[#9A7234]"
       />
     </svg>

@@ -1,8 +1,10 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import ProfilePhotoFrame from '../ProfilePhotoFrame';
 import ProjectsShowcase from '../ProjectsShowcase';
 import CertificatesSection from '../CertificatesSection';
 import SkillsSection from '../SkillsSection';
+import ServicesSection from '../ServicesSection';
 import SocialLinks from '../SocialLinks';
 import {
   ArrowUpRight,
@@ -16,9 +18,17 @@ import {
   ZaloIcon,
 } from '../SocialIcons';
 
+const revealProps = {
+  initial: { opacity: 0, y: 14 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.08 },
+  transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+};
+
 export default function CleanPortfolioLayout({
   profile,
   onOpenContact,
+  onOrderTemplate,
   showToast,
   onShare,
 }) {
@@ -52,8 +62,8 @@ export default function CleanPortfolioLayout({
               {onOpenContact && (
                 <button
                   type="button"
-                  onClick={onOpenContact}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#1C1915] text-[#F7F4EC] dark:bg-[#F4F0E8] dark:text-[#11100E] hover:opacity-85 transition-opacity cursor-pointer"
+                  onClick={() => onOpenContact(null)}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#1C1915] text-[#F7F4EC] dark:bg-[#F4F0E8] dark:text-[#11100E] hover:opacity-85 active:scale-[0.98] transition-all cursor-pointer"
                 >
                   <Mail className="w-4 h-4" />
                   <span>Liên hệ hợp tác</span>
@@ -152,27 +162,39 @@ export default function CleanPortfolioLayout({
       </section>
 
       {/* ========================================================
-          SECTION 01: DỰ ÁN THỰC CHIẾN (#projects)
+          SECTION 01: DỰ ÁN THỰC CHIẾN & THƯ VIỆN MẪU (#projects)
       ======================================================== */}
-      <section id="projects" className="scroll-mt-24 pt-2 border-t border-[#E4DDD0] dark:border-[#2C2823]">
+      <motion.section
+        id="projects"
+        {...revealProps}
+        className="scroll-mt-24 pt-2 border-t border-[#E4DDD0] dark:border-[#2C2823]"
+      >
         <div className="pt-10">
-          <ProjectsShowcase showToast={showToast} />
+          <ProjectsShowcase onOrderTemplate={onOrderTemplate} />
         </div>
-      </section>
+      </motion.section>
 
       {/* ========================================================
           SECTION 02: CHỨNG CHỈ & CHỨNG NHẬN (#certificates)
       ======================================================== */}
-      <section id="certificates" className="scroll-mt-24 pt-2 border-t border-[#E4DDD0] dark:border-[#2C2823]">
+      <motion.section
+        id="certificates"
+        {...revealProps}
+        className="scroll-mt-24 pt-2 border-t border-[#E4DDD0] dark:border-[#2C2823]"
+      >
         <div className="pt-10">
           <CertificatesSection showToast={showToast} />
         </div>
-      </section>
+      </motion.section>
 
       {/* ========================================================
           SECTION 03: KỸ NĂNG & CÔNG CỤ (#skills)
       ======================================================== */}
-      <section id="skills" className="scroll-mt-24 pt-2 border-t border-[#E4DDD0] dark:border-[#2C2823]">
+      <motion.section
+        id="skills"
+        {...revealProps}
+        className="scroll-mt-24 pt-2 border-t border-[#E4DDD0] dark:border-[#2C2823]"
+      >
         <div className="pt-10 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
@@ -193,21 +215,38 @@ export default function CleanPortfolioLayout({
             skillCategories={profile.skillCategories}
           />
         </div>
-      </section>
+      </motion.section>
 
       {/* ========================================================
-          SECTION 04: KÊNH HOẠT ĐỘNG & LIÊN KẾT (#socials)
+          SECTION 04: DỊCH VỤ & QUY TRÌNH (#services)
       ======================================================== */}
-      <section id="socials" className="scroll-mt-24 pt-2 border-t border-[#E4DDD0] dark:border-[#2C2823]">
+      <motion.section
+        id="services"
+        {...revealProps}
+        className="scroll-mt-24 pt-2 border-t border-[#E4DDD0] dark:border-[#2C2823]"
+      >
+        <div className="pt-10">
+          <ServicesSection onSelectService={onOpenContact} />
+        </div>
+      </motion.section>
+
+      {/* ========================================================
+          SECTION 05: KÊNH HOẠT ĐỘNG & LIÊN KẾT (#socials)
+      ======================================================== */}
+      <motion.section
+        id="socials"
+        {...revealProps}
+        className="scroll-mt-24 pt-2 border-t border-[#E4DDD0] dark:border-[#2C2823]"
+      >
         <div className="pt-10">
           <SocialLinks showToast={showToast} />
         </div>
-      </section>
+      </motion.section>
 
       {/* ========================================================
-          SECTION 05: COLLABORATION STRIP (#contact)
+          SECTION 06: COLLABORATION STRIP (#contact)
       ======================================================== */}
-      <section id="contact" className="scroll-mt-24 pt-2">
+      <motion.section id="contact" {...revealProps} className="scroll-mt-24 pt-2">
         <div className="surface-card rounded-2xl p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A7234] dark:text-[#D4A962]">
@@ -225,8 +264,8 @@ export default function CleanPortfolioLayout({
             {onOpenContact && (
               <button
                 type="button"
-                onClick={onOpenContact}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#1C1915] text-[#F7F4EC] dark:bg-[#F4F0E8] dark:text-[#11100E] hover:opacity-85 transition-opacity cursor-pointer"
+                onClick={() => onOpenContact(null)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#1C1915] text-[#F7F4EC] dark:bg-[#F4F0E8] dark:text-[#11100E] hover:opacity-85 active:scale-[0.98] transition-all cursor-pointer"
               >
                 <Mail className="w-4 h-4" />
                 <span>Gửi lời nhắn</span>
@@ -256,7 +295,7 @@ export default function CleanPortfolioLayout({
             )}
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

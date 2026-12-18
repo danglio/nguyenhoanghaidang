@@ -17,7 +17,7 @@ export const CERTIFICATES = [
     recipient: 'Nguyen Hoang Hai Dang',
     date: '18/12/2026',
     validThrough: '18/12/2029',
-    thumbnail: 'certificates/cert_google_gemini.png',
+    thumbnail: 'certificates/cert_google_gemini.webp',
     pdfFile: 'certificates/Certificate_Gemini_Certified_Student_2026.pdf',
     fileName: 'Gemini_Certified_Student_NguyenHoangHaiDang_2026.pdf',
     description:
@@ -31,7 +31,7 @@ export const CERTIFICATES = [
     program: 'FPT Education Vì Cộng Đồng',
     recipient: 'Nguyễn Hoàng Hải Đăng',
     date: '06/12/2025',
-    thumbnail: 'certificates/cert_fpt_ai.png',
+    thumbnail: 'certificates/cert_fpt_ai.webp',
     pdfFile: 'certificates/chungchi_1764977787643.pdf',
     fileName: 'ChungChi_AI_FPT_NguyenHoangHaiDang.pdf',
     description:
@@ -45,7 +45,7 @@ export const CERTIFICATES = [
     program: 'Nurturing a Digital Vietnam (MCI Việt Nam)',
     recipient: 'Nguyen Hoang Hai Dang',
     date: '08/2025',
-    thumbnail: 'certificates/cert_power_bi.png',
+    thumbnail: 'certificates/cert_power_bi.webp',
     pdfFile: 'certificates/Certificate_Nguyen_Hoang_Hai_Dang_2025.pdf',
     fileName: 'Certificate_PowerBI_NguyenHoangHaiDang_2025.pdf',
     description:

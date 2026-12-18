@@ -121,7 +121,7 @@ export default function SocialLinks({ showToast }) {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A7234] dark:text-[#D4A962] mb-1.5">
-            04 / Kênh chính thức &amp; Liên hệ
+            05 / Kênh chính thức &amp; Liên hệ
           </p>
           <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#1C1915] dark:text-[#F4F0E8]">
             Kết Nối Với Lio

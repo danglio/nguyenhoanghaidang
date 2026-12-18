@@ -5,17 +5,18 @@ import {
   ArrowLeft,
   ExternalLink,
   Monitor,
+  Tablet,
   Smartphone,
   Loader2,
   X,
+  Mail,
 } from 'lucide-react';
 
-export default function DemoPreviewModal({ project, isOpen, onClose }) {
+export default function DemoPreviewModal({ project, isOpen, onClose, onOrderTemplate }) {
   const [isLoading, setIsLoading] = useState(true);
-  const [viewMode, setViewMode] = useState('desktop'); // desktop | mobile (only shown on md+)
+  const [viewMode, setViewMode] = useState('desktop'); // desktop | tablet | mobile
   const pushedHistoryRef = useRef(false);
 
-  // Reset state when switching projects
   useEffect(() => {
     if (isOpen && project) {
       setIsLoading(true);
@@ -23,14 +24,12 @@ export default function DemoPreviewModal({ project, isOpen, onClose }) {
     }
   }, [isOpen, project]);
 
-  // Lock background scroll & support browser/mobile Back swipe via History API
   useEffect(() => {
     if (!isOpen) return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Push a lightweight state so mobile Back gesture / button closes the modal cleanly
     if (!pushedHistoryRef.current) {
       window.history.pushState({ demoPreviewModal: true }, '');
       pushedHistoryRef.current = true;
@@ -67,7 +66,24 @@ export default function DemoPreviewModal({ project, isOpen, onClose }) {
     }
   };
 
+  const handleOrderClick = () => {
+    const targetProject = project;
+    handleManualClose();
+    if (onOrderTemplate && targetProject) {
+      setTimeout(() => {
+        onOrderTemplate(targetProject.title);
+      }, 120);
+    }
+  };
+
   if (typeof document === 'undefined') return null;
+
+  const viewportFrameClass =
+    viewMode === 'mobile'
+      ? 'w-[390px] max-w-full md:my-4 md:h-[calc(100%-32px)] md:rounded-2xl md:border md:border-[#DFD7C8] dark:md:border-[#342F28] md:shadow-2xl overflow-hidden'
+      : viewMode === 'tablet'
+      ? 'w-[768px] max-w-full md:my-4 md:h-[calc(100%-32px)] md:rounded-2xl md:border md:border-[#DFD7C8] dark:md:border-[#342F28] md:shadow-2xl overflow-hidden'
+      : 'w-full';
 
   return createPortal(
     <AnimatePresence>
@@ -82,7 +98,7 @@ export default function DemoPreviewModal({ project, isOpen, onClose }) {
           aria-modal="true"
           aria-label={`Xem trực tiếp ${project.title}`}
         >
-          {/* Sticky Top Navigation Bar — thumb-friendly on mobile */}
+          {/* Sticky Top Navigation Bar */}
           <header
             className="h-14 shrink-0 px-3 sm:px-5 bg-[#FCFBF7] dark:bg-[#191714] border-b border-[#E4DDD0] dark:border-[#2C2823] flex items-center justify-between gap-2 sm:gap-4"
             style={{ paddingTop: 'env(safe-area-inset-top)' }}
@@ -99,59 +115,89 @@ export default function DemoPreviewModal({ project, isOpen, onClose }) {
 
             {/* Center: Project Title */}
             <div className="min-w-0 flex-1 text-center px-1">
-              <div className="text-xs sm:text-sm font-semibold text-neutral-900 dark:text-white truncate">
+              <div className="text-xs sm:text-sm font-semibold text-[#1C1915] dark:text-[#F4F0E8] truncate">
                 {project.title}
               </div>
-              <div className="hidden sm:block font-mono text-[10px] text-neutral-400 truncate">
+              <div className="hidden sm:block font-mono text-[10px] text-[#8A7F70] dark:text-[#7E766B] truncate">
                 {project.platform}
               </div>
             </div>
 
-            {/* Right: Viewport Switcher (Desktop) + Open New Tab + Close */}
+            {/* Right: Desktop / Tablet / Mobile Switcher + Order CTA + Open Tab + Close */}
             <div className="flex items-center gap-1.5 shrink-0">
-              <div className="hidden md:inline-flex items-center p-0.5 rounded-lg bg-neutral-100 dark:bg-[#1A1A1D] border border-neutral-200 dark:border-[#28282E]">
+              <div
+                className="hidden md:inline-flex items-center p-0.5 rounded-lg bg-[#EFEAE0] dark:bg-[#221F1B] border border-[#E4DDD0] dark:border-[#302B25]"
+                role="group"
+                aria-label="Chọn kích thước màn hình xem thử"
+              >
                 <button
                   type="button"
                   onClick={() => setViewMode('desktop')}
-                  title="Xem khung máy tính"
+                  title="Xem khung Máy tính (100%)"
+                  aria-label="Khung máy tính"
                   className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                     viewMode === 'desktop'
-                      ? 'bg-white dark:bg-[#2A2A30] text-neutral-950 dark:text-white shadow-xs'
-                      : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
+                      ? 'bg-[#FCFBF7] dark:bg-[#322E28] text-[#1C1915] dark:text-[#F4F0E8] shadow-xs'
+                      : 'text-[#7A7063] hover:text-[#1C1915] dark:hover:text-[#F4F0E8]'
                   }`}
                 >
                   <Monitor className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
+                  onClick={() => setViewMode('tablet')}
+                  title="Xem khung Tablet (768px)"
+                  aria-label="Khung máy tính bảng"
+                  className={`p-1.5 rounded-md transition-colors cursor-pointer ${
+                    viewMode === 'tablet'
+                      ? 'bg-[#FCFBF7] dark:bg-[#322E28] text-[#1C1915] dark:text-[#F4F0E8] shadow-xs'
+                      : 'text-[#7A7063] hover:text-[#1C1915] dark:hover:text-[#F4F0E8]'
+                  }`}
+                >
+                  <Tablet className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
                   onClick={() => setViewMode('mobile')}
-                  title="Xem khung điện thoại"
+                  title="Xem khung Điện thoại (390px)"
+                  aria-label="Khung điện thoại"
                   className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                     viewMode === 'mobile'
-                      ? 'bg-white dark:bg-[#2A2A30] text-neutral-950 dark:text-white shadow-xs'
-                      : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
+                      ? 'bg-[#FCFBF7] dark:bg-[#322E28] text-[#1C1915] dark:text-[#F4F0E8] shadow-xs'
+                      : 'text-[#7A7063] hover:text-[#1C1915] dark:hover:text-[#F4F0E8]'
                   }`}
                 >
                   <Smartphone className="w-3.5 h-3.5" />
                 </button>
               </div>
 
+              {onOrderTemplate && (
+                <button
+                  type="button"
+                  onClick={handleOrderClick}
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[#9A7234] text-[#FCFBF7] dark:bg-[#D4A962] dark:text-[#11100E] hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Đặt làm mẫu này</span>
+                </button>
+              )}
+
               <a
                 href={project.resolvedUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Mở trong tab trình duyệt riêng"
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-xs font-medium bg-neutral-100 dark:bg-[#1A1A1D] border border-neutral-200 dark:border-[#28282E] text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-xs font-medium bg-[#EFEAE0] dark:bg-[#221F1B] border border-[#E4DDD0] dark:border-[#302B25] text-[#463F37] dark:text-[#D5CEC2] hover:text-[#1C1915] dark:hover:text-[#F4F0E8] transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Tab mới</span>
+                <span className="hidden lg:inline">Tab mới</span>
               </a>
 
               <button
                 type="button"
                 onClick={handleManualClose}
                 aria-label="Đóng bản xem thử"
-                className="hidden sm:inline-flex p-2 rounded-lg text-neutral-500 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+                className="hidden sm:inline-flex p-2 rounded-lg text-[#7A7063] hover:text-[#1C1915] dark:hover:text-[#F4F0E8] hover:bg-[#EFEAE0] dark:hover:bg-[#221F1B] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -159,21 +205,15 @@ export default function DemoPreviewModal({ project, isOpen, onClose }) {
           </header>
 
           {/* Interactive Demo Viewport */}
-          <div className="relative flex-1 w-full bg-neutral-100 dark:bg-[#0B0B0C] flex items-center justify-center overflow-hidden">
+          <div className="relative flex-1 w-full bg-[#EFEAE0] dark:bg-[#0D0C0A] flex items-center justify-center overflow-hidden">
             {isLoading && (
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-[#FAFAFA] dark:bg-[#0B0B0C] text-neutral-500 dark:text-neutral-400">
-                <Loader2 className="w-5 h-5 animate-spin" />
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-[#F7F4EC] dark:bg-[#11100E] text-[#7A7063] dark:text-[#968D81]">
+                <Loader2 className="w-5 h-5 animate-spin text-[#9A7234] dark:text-[#D4A962]" />
                 <span className="text-xs font-mono">Đang tải bản demo trực tiếp...</span>
               </div>
             )}
 
-            <div
-              className={`h-full transition-all duration-300 bg-white ${
-                viewMode === 'mobile'
-                  ? 'w-[390px] max-w-full md:my-4 md:h-[calc(100%-32px)] md:rounded-2xl md:border md:border-neutral-300 dark:md:border-[#2C2C32] md:shadow-2xl overflow-hidden'
-                  : 'w-full'
-              }`}
-            >
+            <div className={`h-full transition-all duration-300 bg-white ${viewportFrameClass}`}>
               <iframe
                 key={project.resolvedUrl}
                 src={project.resolvedUrl}

@@ -8,6 +8,13 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-[#9A7234] dark:ring-[#D4A962] ring-offset-2 ring-offset-[#F7F4EC] dark:ring-offset-[#11100E];
+  }
 }
 
 @layer utilities {
@@ -17,6 +24,20 @@
 
   .surface-card-interactive {
     @apply bg-[#FCFBF7] dark:bg-[#191714] border border-[#E4DDD0] dark:border-[#2C2823] hover:border-[#CFC4B2] dark:hover:border-[#433C33] transition-all duration-200;
+  }
+}
+
+/* Respect OS reduced-motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

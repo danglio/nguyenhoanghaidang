@@ -4,6 +4,7 @@ import {
   Eye,
   Laptop,
   Workflow,
+  ArrowUpRight,
 } from 'lucide-react';
 import LocalProjectModal from './LocalProjectModal';
 import DemoPreviewModal from './DemoPreviewModal';
@@ -138,9 +139,9 @@ const LIVE_WEB_PROJECTS = [
     title: 'NOVA — Lịch Trình Cá Nhân & AI Planner',
     description:
       'Ứng dụng PWA quản lý thời khóa biểu & nhịp sinh học bảo mật 100% trên thiết bị (Zero-DB BYOK): nhập lịch từ ảnh (Gemini Vision OCR), PDF 7 cột, Excel/Word, tự khóa cứng lịch học cố định, xếp Time Blocking khoa học và xuất .ics 1 chạm.',
-    image: 'projects/nova.jpg',
+    image: 'projects/nova.webp',
     url: 'https://lichtrinhcanhan.vercel.app/',
-    cta: 'Mở ứng dụng NOVA',
+    cta: 'Xem Live Demo',
     stack: ['PWA', 'Circadian AI Planner', 'PDF/OCR Import', 'Zero-DB Privacy'],
   },
   {
@@ -151,7 +152,7 @@ const LIVE_WEB_PROJECTS = [
     title: 'Hôm Nay Uống Gì Lio',
     description:
       'Mini Web App giải cứu cơn phân vân chọn đồ uống bằng vòng quay mở hòm CS2 và mở thẻ cầu thủ FIFA Online — đầy đủ 66 món, bộ lọc giá/caffeine và âm thanh tương tác.',
-    image: 'projects/uonggi.jpg',
+    image: 'projects/uonggi.webp',
     url: 'https://danglio.github.io/homnayuonggilio/',
     cta: 'Chơi thử trực tiếp',
     secondaryUrl: 'https://www.facebook.com/share/1AfnEdbkeu/',
@@ -166,10 +167,11 @@ const LIVE_WEB_PROJECTS = [
     title: 'The Grand Horizon Residence',
     description:
       'Website bất động sản hạng sang phong cách Editorial tối giản: tích hợp ảnh phối cảnh kiến trúc có điểm chạm tương tác, mô hình 3D xoay 360°, roomtour và bộ đổi tone màu trực tiếp.',
-    image: 'projects/horizon.jpg',
+    image: 'projects/horizon.webp',
     url: 'demos/horizon/',
     isRelativeUrl: true,
     cta: 'Xem Live Demo',
+    canOrderTemplate: true,
     stack: ['React', 'TypeScript', '3D 360° Viewer', 'Editorial UI'],
   },
   {
@@ -180,10 +182,11 @@ const LIVE_WEB_PROJECTS = [
     title: "L'Atelier Dang Lio — Tiệm Bánh Pháp",
     description:
       'Website tiệm bánh ngọt Pháp cao cấp theo tinh thần tạp chí Warm Editorial: tích hợp xưởng tự thiết kế bánh sinh nhật theo size/cốt bánh, thực đơn bơ Pháp AOP và đặt giao hỏa tốc 2 giờ.',
-    image: 'projects/latelier.jpg',
+    image: 'projects/latelier.webp',
     url: 'demos/latelier/',
     isRelativeUrl: true,
     cta: 'Xem Live Demo',
+    canOrderTemplate: true,
     stack: ['React 18', 'Custom Cake Builder', 'Warm Editorial', 'VietQR'],
   },
   {
@@ -194,10 +197,11 @@ const LIVE_WEB_PROJECTS = [
     title: 'Bé Vui Học — Tiếng Anh 3–6 Tuổi',
     description:
       'Ứng dụng web học tiếng Anh tương tác theo lộ trình 30 ngày cho trẻ mầm non: bản đồ phiêu lưu, Phonics A–Z, tập tô chữ, luyện nói, nuôi bé cưng và góc quản lý dành cho phụ huynh.',
-    image: 'projects/bevuihoc.jpg',
+    image: 'projects/bevuihoc.webp',
     url: 'demos/bevuihoc/',
     isRelativeUrl: true,
     cta: 'Trải nghiệm Live Demo',
+    canOrderTemplate: true,
     stack: ['React', 'Tailwind CSS', 'Gamified Learning', 'Interactive Audio'],
   },
   {
@@ -208,10 +212,11 @@ const LIVE_WEB_PROJECTS = [
     title: 'An Yên Books — Tiệm Sách Tâm Lý',
     description:
       'Website hiệu sách chữa lành phong cách Dark Editorial tinh tế: nổi bật với tính năng chẩn đoán cảm xúc để "kê toa sách" cá nhân hóa, sàn diễn sách 3D và hộp quà combo.',
-    image: 'projects/anyen.jpg',
+    image: 'projects/anyen.webp',
     url: 'demos/anyen/',
     isRelativeUrl: true,
     cta: 'Xem Live Demo',
+    canOrderTemplate: true,
     stack: ['React', '3D Book Showcase', 'Emotion Matcher', 'Dark Editorial'],
   },
 ];
@@ -248,7 +253,7 @@ const FILTERS = [
   { id: 'native', label: 'AI & Native App (2)' },
 ];
 
-export default function ProjectsShowcase() {
+export default function ProjectsShowcase({ onOrderTemplate }) {
   const baseUrl = import.meta.env.BASE_URL;
   const [activeFilter, setActiveFilter] = useState('all');
   const [activeLocalProject, setActiveLocalProject] = useState(null);
@@ -270,7 +275,7 @@ export default function ProjectsShowcase() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9A7234] dark:text-[#D4A962] mb-1.5">
-            01 / Dự án thực chiến
+            01 / Dự án thực chiến &amp; Thư viện mẫu
           </p>
           <h2 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#1C1915] dark:text-[#F4F0E8]">
             Sản Phẩm Web, App &amp; Tự Động Hóa
@@ -304,7 +309,7 @@ export default function ProjectsShowcase() {
         </div>
       </div>
 
-      {/* 1. LIVE WEB APPS & BRAND WEBSITES WITH REAL SCREENSHOTS */}
+      {/* 1. LIVE WEB APPS & BRAND WEBSITES WITH REAL WEBP SCREENSHOTS */}
       {showWeb && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {visibleWebProjects.map((project) => {
@@ -325,6 +330,7 @@ export default function ProjectsShowcase() {
                       src={`${baseUrl}${project.image}`}
                       alt={`Giao diện thực tế của ${project.title}`}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                     <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-[#FCFBF7]/95 dark:bg-[#191714]/95 text-[#2E2922] dark:text-[#E7E1D6] border border-[#E4DDD0] dark:border-[#342F28] shadow-xs">
@@ -360,7 +366,8 @@ export default function ProjectsShowcase() {
                   </div>
                 </div>
 
-                <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#EFEAE0] dark:border-[#24211D] flex items-center justify-between gap-3">
+                {/* Action Bar: Live Demo + Order This Template + External Tab */}
+                <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#EFEAE0] dark:border-[#24211D] flex flex-wrap items-center justify-between gap-2.5">
                   <button
                     type="button"
                     onClick={() => setActiveDemoProject({ ...project, resolvedUrl: href })}
@@ -371,6 +378,17 @@ export default function ProjectsShowcase() {
                   </button>
 
                   <div className="flex items-center gap-3">
+                    {project.canOrderTemplate && onOrderTemplate && (
+                      <button
+                        type="button"
+                        onClick={() => onOrderTemplate(project.title)}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#9A7234] dark:text-[#D4A962] hover:underline underline-offset-4 cursor-pointer"
+                      >
+                        <span>Đặt làm mẫu này</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </button>
+                    )}
+
                     {project.secondaryUrl && (
                       <a
                         href={project.secondaryUrl}
@@ -381,6 +399,7 @@ export default function ProjectsShowcase() {
                         {project.secondaryLabel} ↗
                       </a>
                     )}
+
                     <a
                       href={href}
                       target="_blank"
@@ -473,6 +492,7 @@ export default function ProjectsShowcase() {
         project={activeDemoProject}
         isOpen={Boolean(activeDemoProject)}
         onClose={() => setActiveDemoProject(null)}
+        onOrderTemplate={activeDemoProject?.canOrderTemplate ? onOrderTemplate : undefined}
       />
     </div>
   );

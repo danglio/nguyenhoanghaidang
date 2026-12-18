@@ -1,6 +1,6 @@
 export const DEFAULT_PROFILE = {
   personal: {
-    avatarUrl: `${import.meta.env.BASE_URL}avatar.jpg`,
+    avatarUrl: `${import.meta.env.BASE_URL}avatar.webp`,
     fullName: "Nguyen Hoang Hai Dang (Lio)",
     title: "Creative Technologist, Web Builder & AI Content Creator",
     roles: [

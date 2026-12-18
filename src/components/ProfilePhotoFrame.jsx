@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Maximize2 } from 'lucide-react';
 
 export default function ProfilePhotoFrame({ personal, className = '' }) {
-  const avatarUrl = personal?.avatarUrl || `${import.meta.env.BASE_URL}avatar.jpg`;
+  const avatarUrl = personal?.avatarUrl || `${import.meta.env.BASE_URL}avatar.webp`;
   const fullName = personal?.fullName || 'Nguyen Hoang Hai Dang (Lio)';
   const [isZoomOpen, setIsZoomOpen] = useState(false);
 

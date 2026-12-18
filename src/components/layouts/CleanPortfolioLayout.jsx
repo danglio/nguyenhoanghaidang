@@ -72,7 +72,7 @@ export default function CleanPortfolioLayout({
                 href="#certificates"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-medium text-[#6B6256] dark:text-[#A8A095] hover:text-[#1C1915] dark:hover:text-[#F4F0E8] transition-colors"
               >
-                <span>Chứng chỉ FPT &amp; MCI</span>
+                <span>Chứng chỉ Google, FPT &amp; MCI</span>
               </a>
             </div>
 
